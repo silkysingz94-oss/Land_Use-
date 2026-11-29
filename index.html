@@ -1,0 +1,1200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambia Land Use Intelligence | SILKYSINGZ GEOAI</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
+<script src="https://unpkg.com/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<style>
+:root{
+ --red:#e51b35;
+ --green:#168c48;
+ --blue:#194e94;
+ --dark:#08111f;
+ --panel:#111c30;
+ --line:#293b56;
+ --text:#edf4ff;
+ --muted:#91a5c0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--dark);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+header{
+ height:76px;padding:10px 20px;background:#0c1729;
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.flag{
+ width:43px;height:29px;border:1px solid #ffffff40;
+ border-radius:3px;overflow:hidden;display:flex;flex-direction:column;
+}
+.flag .r{height:9px;background:#e51b35}
+.flag .w{height:5px;background:white;margin:2px 0}
+.flag .b{height:9px;background:#194e94}
+.flag .g{height:6px;background:#168c48;margin-top:2px}
+.brand h1{font-size:16px;margin:0;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.header-right{text-align:right}
+.header-right strong{color:#5bd69a;font-size:12px}
+.header-right small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
+.app{
+ height:calc(100vh - 118px);
+ display:grid;
+ grid-template-columns:minmax(260px,1fr) minmax(300px,1fr) minmax(260px,1fr);
+ gap:10px;padding:10px;
+}
+.panel{
+ min-height:0;overflow:hidden;display:flex;flex-direction:column;
+ background:var(--panel);border:1px solid var(--line);border-radius:9px;
+}
+.panel-title{
+ padding:14px 15px;border-bottom:1px solid var(--line);
+ font-size:12px;font-weight:bold;letter-spacing:1px;
+}
+.panel-scroll{padding:14px;overflow-y:auto;flex:1;min-height:0}
+.panel-scroll::-webkit-scrollbar{width:6px}
+.panel-scroll::-webkit-scrollbar-thumb{background:#344763;border-radius:5px}
+
+.section{margin-bottom:20px}
+.section-title{
+ color:#92a8c5;font-size:10px;font-weight:bold;
+ letter-spacing:1px;text-transform:uppercase;margin-bottom:11px;
+}
+label{display:block;color:#aebed3;font-size:11px;margin-bottom:6px}
+select{
+ width:100%;padding:10px;background:#091426;color:white;
+ border:1px solid #344863;border-radius:6px;font-size:12px;
+}
+select:disabled{opacity:.5;cursor:not-allowed}
+.select-wrap{margin-bottom:12px}
+.btn{
+ width:100%;padding:10px;background:#1a2a43;color:#e9f2ff;
+ border:1px solid #344a69;border-radius:6px;font-size:11px;
+ font-weight:bold;cursor:pointer;margin-bottom:7px;
+}
+.btn:hover{background:#29415f}
+.btn.primary{background:#175b9d;border-color:#287cc2}
+.btn.green{background:#126b42;border-color:#258b58}
+.btn.red{background:#69293a;border-color:#9b4259}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+
+input[type=range]{width:100%;accent-color:#3c9bf1}
+.map-panel{position:relative;min-height:0;overflow:hidden}
+#map{height:100%;width:100%;background:#0b1728}
+.map-status{
+ position:absolute;z-index:800;top:12px;left:52px;
+ background:#0c1729ed;border:1px solid #354a67;border-radius:6px;
+ padding:9px 12px;font-size:11px;max-width:75%;pointer-events:none;
+}
+.map-legend{
+ position:absolute;z-index:800;bottom:15px;left:15px;
+ background:#101c30ed;border:1px solid #30435e;border-radius:8px;
+ padding:12px;min-width:155px;font-size:10px;
+}
+.legend-title{font-weight:bold;margin-bottom:9px}
+.legend-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.swatch{width:13px;height:13px;border-radius:2px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{
+ background:#0a1528;border:1px solid #293d58;border-radius:8px;
+ padding:12px;min-width:0;
+}
+.kpi small{font-size:9px;color:#91a6c1;display:block}
+.kpi strong{font-size:19px;display:block;margin-top:7px;overflow-wrap:anywhere}
+.kpi span{font-size:9px;color:#758ba8;display:block;margin-top:5px}
+.info-card{
+ padding:12px;background:#0a1528;border:1px solid #293d58;
+ border-radius:8px;font-size:11px;line-height:1.65;color:#b8c9df;
+ overflow-wrap:anywhere;
+}
+#chartHolder{height:260px;position:relative}
+.status-ok{color:#5bd69a}
+.status-error{color:#ff7777}
+footer{
+ height:42px;background:#0c1729;border-top:1px solid var(--line);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:5px 10px;color:#879bb5;font-size:10px;
+}
+.loading{
+ position:absolute;inset:0;z-index:1000;background:#08111fee;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:25px;
+}
+.spinner{
+ width:35px;height:35px;border:3px solid #30435d;
+ border-top-color:#38a2ff;border-radius:50%;
+ animation:spin 1s linear infinite;margin-bottom:15px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading small{color:#9db0ca;max-width:500px;line-height:1.6;margin-top:8px}
+.leaflet-popup-content{font-size:12px;line-height:1.6}
+@media(max-width:1000px){
+ .app{grid-template-columns:260px minmax(280px,1fr);height:auto;min-height:calc(100vh - 118px)}
+ .map-panel{height:65vh}
+ .analytics{grid-column:1/-1;height:440px}
+}
+@media(max-width:650px){
+ header{height:auto;min-height:76px}
+ .header-right{display:none}
+ .brand h1{font-size:13px}
+ .app{display:flex;flex-direction:column;height:auto}
+ .panel{height:430px}
+ .map-panel{height:65vh}
+ .analytics{height:440px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+  <div class="flag">
+   <div class="r"></div><div class="w"></div>
+   <div class="b"></div><div class="g"></div>
+  </div>
+  <div>
+   <h1>GAMBIA LAND USE INTELLIGENCE</h1>
+   <small>LAND COVER MONITORING • NATIONAL & ADMINISTRATIVE ANALYSIS</small>
+  </div>
+ </div>
+ <div class="header-right">
+  <strong>SILKYSINGZ GEOAI</strong>
+  <small>LAND USE / LAND COVER • 2000–2025</small>
+ </div>
+</header>
+
+<div class="app">
+
+<!-- LEFT PANEL -->
+<section class="panel">
+ <div class="panel-title">MAP CONTROLS</div>
+ <div class="panel-scroll">
+
+  <div class="section">
+   <div class="section-title">Administrative selection</div>
+
+   <div class="select-wrap">
+    <label for="lgaSelect">Local Government Area (LGA)</label>
+    <select id="lgaSelect">
+     <option value="ALL">All The Gambia</option>
+    </select>
+   </div>
+
+   <div class="select-wrap">
+    <label for="districtSelect">District</label>
+    <select id="districtSelect" disabled>
+     <option value="ALL">All Districts</option>
+    </select>
+   </div>
+
+   <div class="select-wrap">
+    <label for="wardSelect">Ward</label>
+    <select id="wardSelect" disabled>
+     <option value="ALL">All Wards</option>
+    </select>
+   </div>
+
+   <div class="btn-row">
+    <button class="btn primary" id="applyBtn">APPLY SELECTION</button>
+    <button class="btn" id="resetBtn">RESET</button>
+   </div>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Land cover year</div>
+   <select id="yearSelect">
+    <option>2000</option>
+    <option>2003</option>
+    <option>2005</option>
+    <option>2010</option>
+    <option>2013</option>
+    <option>2015</option>
+    <option>2016</option>
+    <option>2020</option>
+    <option>2023</option>
+    <option>2024</option>
+    <option value="2025" selected>2025</option>
+   </select>
+   <button class="btn primary" id="loadYearBtn">LOAD LAND COVER</button>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Map appearance</div>
+   <label for="opacity">Land cover opacity</label>
+   <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.85">
+  </div>
+
+  <div class="section">
+   <div class="section-title">Map tools</div>
+   <button class="btn" id="zoomSelection">ZOOM TO SELECTION</button>
+   <button class="btn green" id="downloadEAs">DOWNLOAD SELECTED EA CSV</button>
+   <button class="btn" id="downloadGeoJSON">DOWNLOAD SELECTED EA GEOJSON</button>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Data sources</div>
+   <div class="info-card">
+    <b>EA boundaries</b><br>
+    Census_EAs_Geo.json<br>
+    SILKYSINGZ GEOAI GitHub repository.<br><br>
+    <b>Land cover</b><br>
+    Gambia_LULC_YEAR.tif<br>
+    Land_Use- GitHub repository.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- MAP PANEL -->
+<section class="panel map-panel">
+ <div id="map"></div>
+ <div class="map-status" id="mapStatus">Initializing map...</div>
+
+ <div class="map-legend">
+  <div class="legend-title">LAND COVER CLASSES</div>
+  <div class="legend-row"><span class="swatch" style="background:#3188d6"></span>Water</div>
+  <div class="legend-row"><span class="swatch" style="background:#e04b42"></span>Built-up</div>
+  <div class="legend-row"><span class="swatch" style="background:#247843"></span>Vegetation</div>
+  <div class="legend-row"><span class="swatch" style="background:#e2c34c"></span>Cropland</div>
+  <div class="legend-row"><span class="swatch" style="background:#bb8b67"></span>Bare land</div>
+  <div class="legend-row"><span class="swatch" style="background:#35b4a1"></span>Wetlands</div>
+ </div>
+
+ <div id="loading" class="loading">
+  <div class="spinner"></div>
+  <div id="loadingText">Loading Gambia geospatial data...</div>
+  <small id="loadingDetail">Connecting to GitHub...</small>
+ </div>
+</section>
+
+<!-- RIGHT PANEL -->
+<section class="panel analytics">
+ <div class="panel-title">LAND COVER ANALYTICS</div>
+ <div class="panel-scroll">
+
+  <div class="section">
+   <div class="section-title">Selection overview</div>
+   <div class="kpi-grid">
+    <div class="kpi">
+     <small>SELECTED EAs</small>
+     <strong id="eaCount">—</strong>
+     <span>Enumeration Areas</span>
+    </div>
+    <div class="kpi">
+     <small>SELECTED LGA</small>
+     <strong id="lgaName" style="font-size:14px">National</strong>
+     <span>Administrative scope</span>
+    </div>
+    <div class="kpi">
+     <small>LAND COVER YEAR</small>
+     <strong id="yearKpi">2025</strong>
+     <span>Selected raster</span>
+    </div>
+    <div class="kpi">
+     <small>SELECTED DISTRICT</small>
+     <strong id="districtKpi" style="font-size:13px">All</strong>
+     <span>Current filter</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Raster information</div>
+   <div class="info-card" id="rasterInfo">
+    Select a land-cover year to load its raster.
+   </div>
+  </div>
+
+  <div class="section">
+   <div class="section-title">EA distribution by district</div>
+   <div id="chartHolder"><canvas id="eaChart"></canvas></div>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Administrative selection</div>
+   <div class="info-card" id="selectionInfo">All The Gambia</div>
+  </div>
+
+  <div class="section">
+   <div class="section-title">Data interpretation</div>
+   <div class="info-card">
+    The administrative filters are derived from the EA boundary attributes.
+    The raster represents land-cover classification. EA selection filters
+    the boundaries and map extent. It does not automatically calculate
+    raster class areas or clip raster pixels to the selected administrative
+    polygon.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+</div>
+
+<footer>
+ Produced by Ansu Singhateh • GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics • SILKYSINGZ GEOAI • Research and educational use
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const REPO =
+ "https://raw.githubusercontent.com/silkysingz94-oss/Land_Use-/main/";
+
+const EA_URLS = [
+ REPO + "Census_EAs_Geo.json",
+ "https://cdn.jsdelivr.net/gh/silkysingz94-oss/Land_Use-@main/Census_EAs_Geo.json"
+];
+
+const GITHUB_API_URL =
+ "https://api.github.com/repos/silkysingz94-oss/Land_Use-/contents/Census_EAs_Geo.json?ref=main";
+
+const COLORS = {
+ 0:"#3188d6",
+ 1:"#e04b42",
+ 2:"#247843",
+ 3:"#e2c34c",
+ 4:"#bb8b67",
+ 5:"#35b4a1"
+};
+
+const CLASS_NAMES = {
+ 0:"Water",
+ 1:"Built-up",
+ 2:"Vegetation",
+ 3:"Cropland",
+ 4:"Bare land",
+ 5:"Wetlands"
+};
+
+const ADMIN_ALIASES = {
+ lga:[
+  "lganame","lga_name","lga","localgov",
+  "local_gov","localgovernment","local_government"
+ ],
+ district:[
+  "distname","districtname","district_name",
+  "district","dist_name"
+ ],
+ ward:[
+  "wardname","ward_name","ward"
+ ]
+};
+
+let allFeatures=[];
+let filteredFeatures=[];
+let selectedLGA="ALL";
+let selectedDistrict="ALL";
+let selectedWard="ALL";
+let currentYear=2025;
+let rasterLayer=null;
+let currentRaster=null;
+let eaLayer=null;
+let chart=null;
+let rasterOpacity=0.85;
+let adminFields={};
+
+const $=id=>document.getElementById(id);
+
+/* =========================================================
+   MAP SETUP
+========================================================= */
+
+const map=L.map("map",{
+ preferCanvas:true,
+ zoomControl:true
+}).setView([13.45,-16.55],8);
+
+const baseMaps={
+ "OpenStreetMap":L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {maxZoom:19,attribution:"© OpenStreetMap"}
+ ),
+ "Esri Satellite":L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:19,attribution:"© Esri"}
+ ),
+ "Esri Hybrid":L.layerGroup([
+  L.tileLayer(
+   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   {maxZoom:19}
+  ),
+  L.tileLayer(
+   "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+   {maxZoom:19}
+  )
+ ]),
+ "Carto Light":L.tileLayer(
+  "https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  {maxZoom:19}
+ ),
+ "Carto Dark":L.tileLayer(
+  "https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  {maxZoom:19}
+ )
+};
+
+baseMaps.OpenStreetMap.addTo(map);
+L.control.layers(baseMaps,null,{collapsed:true}).addTo(map);
+
+/* =========================================================
+   USER INTERFACE HELPERS
+========================================================= */
+
+function setStatus(message){
+ $("mapStatus").textContent=message;
+}
+
+function showLoading(message,detail=""){
+ $("loading").style.display="flex";
+ $("loadingText").textContent=message;
+ $("loadingDetail").textContent=detail;
+}
+
+function hideLoading(){
+ $("loading").style.display="none";
+}
+
+function showError(message){
+ $("loadingText").innerHTML=
+  '<span style="color:#ff7777;font-weight:bold">DATA LOADING ERROR</span>';
+ $("loadingDetail").textContent=message;
+ $("loading").style.display="flex";
+ setStatus("Data loading failed");
+}
+
+function escapeHTML(value){
+ return String(value??"")
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#039;");
+}
+
+/* =========================================================
+   GEOJSON LOADER WITH FALLBACKS
+========================================================= */
+
+async function fetchJSON(url){
+ const response=await fetch(url,{
+  cache:"no-store",
+  headers:{"Accept":"application/json"}
+ });
+
+ if(!response.ok){
+  throw new Error("HTTP "+response.status+" — "+url);
+ }
+
+ const data=await response.json();
+
+ if(!data || !Array.isArray(data.features)){
+  throw new Error("Response is not a valid GeoJSON FeatureCollection.");
+ }
+
+ return data;
+}
+
+async function loadFromGitHubAPI(){
+ const response=await fetch(GITHUB_API_URL,{
+  cache:"no-store",
+  headers:{"Accept":"application/vnd.github+json"}
+ });
+
+ if(!response.ok){
+  throw new Error("GitHub API HTTP "+response.status);
+ }
+
+ const file=await response.json();
+
+ if(file.content && file.encoding==="base64"){
+  const base64=file.content.replace(/\s/g,"");
+  const binary=atob(base64);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  const decoded=new TextDecoder("utf-8").decode(bytes);
+  const data=JSON.parse(decoded);
+
+  if(!Array.isArray(data.features)){
+   throw new Error("GitHub file does not contain GeoJSON features.");
+  }
+
+  return data;
+ }
+
+ if(file.download_url){
+  return await fetchJSON(file.download_url);
+ }
+
+ throw new Error("GitHub API returned no readable file content.");
+}
+
+async function loadEAJSON(){
+ const errors=[];
+
+ for(const url of EA_URLS){
+  try{
+   $("loadingDetail").textContent="Trying: "+url;
+   const data=await fetchJSON(url);
+   console.log("GeoJSON loaded from:",url);
+   return data;
+  }catch(error){
+   console.warn("GeoJSON source failed:",error);
+   errors.push(error.message);
+  }
+ }
+
+ try{
+  $("loadingDetail").textContent="Trying GitHub API fallback...";
+  return await loadFromGitHubAPI();
+ }catch(error){
+  errors.push(error.message);
+ }
+
+ throw new Error(errors.join(" | "));
+}
+
+/* =========================================================
+   ADMINISTRATIVE FIELD DETECTION
+========================================================= */
+
+function normalizeKey(key){
+ return String(key||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
+function getProperties(feature){
+ return feature?.properties||{};
+}
+
+function locateField(features,aliases){
+ const aliasSet=aliases.map(normalizeKey);
+
+ // Search property keys across several features
+ for(const feature of features.slice(0,100)){
+  const keys=Object.keys(getProperties(feature));
+
+  for(const alias of aliasSet){
+   const match=keys.find(k=>normalizeKey(k)===alias);
+   if(match)return match;
+  }
+ }
+
+ return null;
+}
+
+function detectAdminFields(features){
+ adminFields.lga=locateField(features,ADMIN_ALIASES.lga);
+ adminFields.district=locateField(features,ADMIN_ALIASES.district);
+ adminFields.ward=locateField(features,ADMIN_ALIASES.ward);
+
+ console.log("Administrative fields:",adminFields);
+ console.log("Example properties:",getProperties(features[0]));
+
+ return Boolean(
+  adminFields.lga &&
+  adminFields.district &&
+  adminFields.ward
+ );
+}
+
+function adminValue(feature,level){
+ const field=adminFields[level];
+ if(!field)return "";
+ const value=getProperties(feature)[field];
+ return value===null||value===undefined?"":String(value).trim();
+}
+
+function uniqueSorted(values){
+ return [...new Set(values.filter(v=>v!==""))]
+  .sort((a,b)=>a.localeCompare(b,undefined,{
+   numeric:true,sensitivity:"base"
+  }));
+}
+
+/* =========================================================
+   SELECTOR HELPERS
+========================================================= */
+
+function setSelectOptions(select,values,defaultLabel){
+ const oldValue=select.value;
+ select.innerHTML="";
+
+ const defaultOption=document.createElement("option");
+ defaultOption.value="ALL";
+ defaultOption.textContent=defaultLabel;
+ select.appendChild(defaultOption);
+
+ values.forEach(value=>{
+  const option=document.createElement("option");
+  option.value=value;
+  option.textContent=value;
+  select.appendChild(option);
+ });
+
+ if(values.includes(oldValue)){
+  select.value=oldValue;
+ }else{
+  select.value="ALL";
+ }
+}
+
+function availableLGAs(){
+ return uniqueSorted(
+  allFeatures.map(f=>adminValue(f,"lga"))
+ );
+}
+
+function availableDistricts(lga){
+ return uniqueSorted(
+  allFeatures
+   .filter(f=>lga==="ALL"||adminValue(f,"lga")===lga)
+   .map(f=>adminValue(f,"district"))
+ );
+}
+
+function availableWards(lga,district){
+ return uniqueSorted(
+  allFeatures
+   .filter(f=>lga==="ALL"||adminValue(f,"lga")===lga)
+   .filter(f=>district==="ALL"||adminValue(f,"district")===district)
+   .map(f=>adminValue(f,"ward"))
+ );
+}
+
+function populateSelectors(){
+ setSelectOptions($("lgaSelect"),availableLGAs(),"All The Gambia");
+ setSelectOptions($("districtSelect"),[],"All Districts");
+ setSelectOptions($("wardSelect"),[],"All Wards");
+
+ $("districtSelect").disabled=true;
+ $("wardSelect").disabled=true;
+}
+
+function onLGAChange(){
+ selectedLGA=$("lgaSelect").value;
+ selectedDistrict="ALL";
+ selectedWard="ALL";
+
+ setSelectOptions(
+  $("districtSelect"),
+  availableDistricts(selectedLGA),
+  "All Districts"
+ );
+
+ $("districtSelect").disabled=selectedLGA==="ALL";
+
+ setSelectOptions($("wardSelect"),[],"All Wards");
+ $("wardSelect").disabled=true;
+}
+
+function onDistrictChange(){
+ selectedDistrict=$("districtSelect").value;
+ selectedWard="ALL";
+
+ setSelectOptions(
+  $("wardSelect"),
+  availableWards(selectedLGA,selectedDistrict),
+  "All Wards"
+ );
+
+ $("wardSelect").disabled=selectedDistrict==="ALL";
+}
+
+function onWardChange(){
+ selectedWard=$("wardSelect").value;
+}
+
+/* =========================================================
+   FILTER EAs
+========================================================= */
+
+function filterFeatures(){
+ return allFeatures.filter(feature=>{
+  if(selectedLGA!=="ALL" &&
+     adminValue(feature,"lga")!==selectedLGA)return false;
+
+  if(selectedDistrict!=="ALL" &&
+     adminValue(feature,"district")!==selectedDistrict)return false;
+
+  if(selectedWard!=="ALL" &&
+     adminValue(feature,"ward")!==selectedWard)return false;
+
+  return true;
+ });
+}
+
+function selectionLabel(){
+ if(selectedWard!=="ALL")return selectedWard;
+ if(selectedDistrict!=="ALL")return selectedDistrict;
+ if(selectedLGA!=="ALL")return selectedLGA;
+ return "The Gambia";
+}
+
+function selectionDescription(){
+ const items=[];
+ if(selectedLGA!=="ALL")items.push("LGA: "+selectedLGA);
+ if(selectedDistrict!=="ALL")items.push("District: "+selectedDistrict);
+ if(selectedWard!=="ALL")items.push("Ward: "+selectedWard);
+
+ return items.length
+  ?items.join(" • ")
+  :"National coverage • All LGAs, districts and wards";
+}
+
+/* =========================================================
+   DRAW SELECTED EA BOUNDARIES
+========================================================= */
+
+function drawSelectedBoundaries(){
+ if(eaLayer){
+  map.removeLayer(eaLayer);
+  eaLayer=null;
+ }
+
+ if(!filteredFeatures.length)return;
+
+ eaLayer=L.geoJSON(filteredFeatures,{
+  style:feature=>{
+   return {
+    color:selectedWard!=="ALL"?"#f5c451":"#f3f6ff",
+    weight:selectedWard!=="ALL"?2:0.8,
+    opacity:selectedWard!=="ALL"?0.95:0.45,
+    fillColor:"#29a4e8",
+    fillOpacity:selectedWard!=="ALL"?0.08:0.015
+   };
+  },
+  onEachFeature:(feature,layer)=>{
+   const lga=adminValue(feature,"lga");
+   const district=adminValue(feature,"district");
+   const ward=adminValue(feature,"ward");
+   const props=getProperties(feature);
+
+   const eaKey=Object.keys(props).find(k=>
+    /ea.*(code|number|name)|^(eaname|ea_code|ea_no)$/i.test(k)
+   );
+
+   const ea=eaKey?props[eaKey]:"Not available";
+
+   layer.bindPopup(
+    "<b>Enumeration Area</b><br>"+
+    "LGA: "+escapeHTML(lga)+"<br>"+
+    "District: "+escapeHTML(district)+"<br>"+
+    "Ward: "+escapeHTML(ward)+"<br>"+
+    "EA: "+escapeHTML(ea)
+   );
+  }
+ });
+
+ eaLayer.addTo(map);
+}
+
+/* =========================================================
+   MAP EXTENT
+========================================================= */
+
+function zoomToSelection(){
+ if(eaLayer && filteredFeatures.length){
+  const bounds=eaLayer.getBounds();
+  if(bounds.isValid()){
+   map.fitBounds(bounds,{
+    padding:[25,25],
+    maxZoom:13
+   });
+  }
+ }else{
+  map.setView([13.45,-16.55],8);
+ }
+}
+
+/* =========================================================
+   ANALYTICS
+========================================================= */
+
+function updateAnalytics(){
+ const lgas=uniqueSorted(filteredFeatures.map(f=>adminValue(f,"lga")));
+ const districts=uniqueSorted(filteredFeatures.map(f=>adminValue(f,"district")));
+ const wards=uniqueSorted(filteredFeatures.map(f=>adminValue(f,"ward")));
+
+ $("eaCount").textContent=filteredFeatures.length.toLocaleString();
+ $("lgaName").textContent=selectedLGA==="ALL"?"National":selectedLGA;
+ $("districtKpi").textContent=selectedDistrict==="ALL"?"All":selectedDistrict;
+ $("yearKpi").textContent=currentYear;
+
+ $("selectionInfo").innerHTML=
+  "<b>"+escapeHTML(selectionLabel())+"</b><br>"+
+  escapeHTML(selectionDescription())+"<br><br>"+
+  "Enumeration Areas: <b>"+filteredFeatures.length.toLocaleString()+"</b><br>"+
+  "LGAs represented: <b>"+lgas.length+"</b><br>"+
+  "Districts represented: <b>"+districts.length+"</b><br>"+
+  "Wards represented: <b>"+wards.length+"</b>";
+
+ updateChart();
+}
+
+function updateChart(){
+ const counts={};
+
+ filteredFeatures.forEach(feature=>{
+  const district=adminValue(feature,"district")||"Unknown";
+  counts[district]=(counts[district]||0)+1;
+ });
+
+ const labels=Object.keys(counts).sort((a,b)=>a.localeCompare(b));
+ const values=labels.map(label=>counts[label]);
+
+ if(chart)chart.destroy();
+
+ chart=new Chart($("eaChart"),{
+  type:"bar",
+  data:{
+   labels,
+   datasets:[{
+    label:"Enumeration Areas",
+    data:values,
+    backgroundColor:"#2588d5",
+    borderColor:"#65b9ff",
+    borderWidth:1,
+    borderRadius:3
+   }]
+  },
+  options:{
+   responsive:true,
+   maintainAspectRatio:false,
+   plugins:{
+    legend:{display:false}
+   },
+   scales:{
+    x:{
+     ticks:{
+      color:"#9db2ce",
+      font:{size:9},
+      maxRotation:70,
+      minRotation:25
+     },
+     grid:{display:false}
+    },
+    y:{
+     beginAtZero:true,
+     ticks:{color:"#9db2ce",font:{size:10}},
+     grid:{color:"#27374f"}
+    }
+   }
+  }
+ });
+}
+
+/* =========================================================
+   APPLY FILTER
+========================================================= */
+
+function applySelection(){
+ filteredFeatures=filterFeatures();
+
+ drawSelectedBoundaries();
+ updateAnalytics();
+ zoomToSelection();
+
+ setStatus(
+  filteredFeatures.length.toLocaleString()+
+  " EAs • "+selectionLabel()
+ );
+}
+
+/* =========================================================
+   RASTER LOADING
+========================================================= */
+
+async function loadRaster(year){
+ currentYear=Number(year);
+
+ $("yearKpi").textContent=year;
+ $("rasterInfo").textContent="Loading "+year+" land-cover raster...";
+
+ const url=REPO+"Gambia_LULC_"+year+".tif";
+
+ showLoading("Loading land cover "+year,"Downloading raster...");
+
+ if(rasterLayer){
+  map.removeLayer(rasterLayer);
+  rasterLayer=null;
+ }
+
+ try{
+  if(typeof parseGeoraster!=="function"){
+   throw new Error("parseGeoraster is not available. Check the GeoRaster script.");
+  }
+
+  if(typeof GeoRasterLayer==="undefined"){
+   throw new Error("GeoRasterLayer is not available. Check the Leaflet raster plugin.");
+  }
+
+  const response=await fetch(url);
+
+  if(!response.ok){
+   throw new Error("Raster HTTP error "+response.status+" at "+url);
+  }
+
+  const buffer=await response.arrayBuffer();
+
+  const georaster=await parseGeoraster(buffer);
+  currentRaster=georaster;
+
+  rasterLayer=new GeoRasterLayer({
+   georaster:georaster,
+   opacity:rasterOpacity,
+   resolution:256,
+   pixelValuesToColorFn:values=>{
+    const value=values?.[0];
+
+    if(value===null||value===undefined||!Number.isFinite(Number(value))){
+     return null;
+    }
+
+    const classValue=Math.round(Number(value));
+    return COLORS[classValue]||null;
+   }
+  });
+
+  rasterLayer.addTo(map);
+
+  const bounds=rasterLayer.getBounds();
+
+  if(bounds && bounds.isValid()){
+   map.fitBounds(bounds,{padding:[15,15]});
+  }
+
+  $("rasterInfo").innerHTML=
+   "<b>Year:</b> "+year+"<br>"+
+   "<b>File:</b> Gambia_LULC_"+year+".tif<br>"+
+   "<b>Raster dimensions:</b> "+
+   georaster.pixelWidth+" × "+georaster.pixelHeight+"<br>"+
+   "<b>Projection:</b> "+
+   escapeHTML(String(georaster.projection??"Metadata not supplied"))+"<br>"+
+   '<span class="status-ok"><b>Raster loaded successfully</b></span>';
+
+  hideLoading();
+  setStatus("Land cover "+year+" loaded");
+
+  // Keep the selected EA extent after raster is drawn
+  zoomToSelection();
+
+ }catch(error){
+  console.error("Raster loading failed:",error);
+
+  $("rasterInfo").innerHTML=
+   '<span class="status-error"><b>Raster loading failed</b></span><br>'+
+   escapeHTML(error.message);
+
+  hideLoading();
+  setStatus("Raster loading failed");
+ }
+}
+
+/* =========================================================
+   EXPORTS
+========================================================= */
+
+function downloadFile(content,filename,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportCSV(){
+ if(!filteredFeatures.length){
+  alert("No selected enumeration areas.");
+  return;
+ }
+
+ const properties=Object.keys(getProperties(filteredFeatures[0]));
+
+ const headers=[
+  "LGA","District","Ward",...properties
+ ];
+
+ const rows=[headers];
+
+ filteredFeatures.forEach(feature=>{
+  const p=getProperties(feature);
+
+  rows.push([
+   adminValue(feature,"lga"),
+   adminValue(feature,"district"),
+   adminValue(feature,"ward"),
+   ...properties.map(key=>p[key]??"")
+  ]);
+ });
+
+ const csv=rows.map(row=>row.map(value=>{
+  let v=String(value??"");
+  if(v.includes('"'))v=v.replace(/"/g,'""');
+  return /[",\n\r]/.test(v)?'"'+v+'"':v;
+ }).join(",")).join("\n");
+
+ downloadFile(
+  csv,
+  "Gambia_Selected_EAs_"+currentYear+".csv",
+  "text/csv;charset=utf-8"
+ );
+}
+
+function exportGeoJSON(){
+ if(!filteredFeatures.length){
+  alert("No selected enumeration areas.");
+  return;
+ }
+
+ const geojson={
+  type:"FeatureCollection",
+  features:filteredFeatures
+ };
+
+ downloadFile(
+  JSON.stringify(geojson,null,2),
+  "Gambia_Selected_EAs_"+currentYear+".geojson",
+  "application/geo+json"
+ );
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetSelection(){
+ selectedLGA="ALL";
+ selectedDistrict="ALL";
+ selectedWard="ALL";
+
+ $("lgaSelect").value="ALL";
+
+ setSelectOptions(
+  $("districtSelect"),
+  availableDistricts("ALL"),
+  "All Districts"
+ );
+
+ $("districtSelect").value="ALL";
+ $("districtSelect").disabled=true;
+
+ setSelectOptions($("wardSelect"),[],"All Wards");
+ $("wardSelect").disabled=true;
+
+ applySelection();
+ map.setView([13.45,-16.55],8);
+}
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+async function initialize(){
+ showLoading("Loading Enumeration Area boundaries","Connecting to GitHub raw content...");
+
+ try{
+  const data=await loadEAJSON();
+
+  allFeatures=data.features;
+
+  if(!allFeatures.length){
+   throw new Error("The GeoJSON contains no features.");
+  }
+
+  if(!detectAdminFields(allFeatures)){
+   const available=Object.keys(getProperties(allFeatures[0])).join(", ");
+
+   throw new Error(
+    "Could not identify all three administrative fields. "+
+    "Detected: "+JSON.stringify(adminFields)+
+    ". Available property names: "+available
+   );
+  }
+
+  console.log("Total EA features:",allFeatures.length);
+
+  populateSelectors();
+
+  filteredFeatures=allFeatures.slice();
+
+  drawSelectedBoundaries();
+  updateAnalytics();
+  zoomToSelection();
+
+  hideLoading();
+
+  setStatus(
+   allFeatures.length.toLocaleString()+
+   " Enumeration Areas loaded • The Gambia"
+  );
+
+  // Load initial raster
+  await loadRaster(currentYear);
+
+ }catch(error){
+  console.error("Initialization error:",error);
+  showError(error.message);
+ }
+}
+
+/* =========================================================
+   EVENT LISTENERS
+========================================================= */
+
+$("lgaSelect").addEventListener("change",onLGAChange);
+$("districtSelect").addEventListener("change",onDistrictChange);
+$("wardSelect").addEventListener("change",onWardChange);
+
+$("applyBtn").addEventListener("click",()=>{
+ selectedLGA=$("lgaSelect").value;
+ selectedDistrict=$("districtSelect").disabled
+  ?"ALL":$("districtSelect").value;
+ selectedWard=$("wardSelect").disabled
+  ?"ALL":$("wardSelect").value;
+
+ applySelection();
+});
+
+$("resetBtn").addEventListener("click",resetSelection);
+$("zoomSelection").addEventListener("click",zoomToSelection);
+$("downloadEAs").addEventListener("click",exportCSV);
+$("downloadGeoJSON").addEventListener("click",exportGeoJSON);
+
+$("loadYearBtn").addEventListener("click",()=>{
+ loadRaster($("yearSelect").value);
+});
+
+$("opacity").addEventListener("input",event=>{
+ rasterOpacity=Number(event.target.value);
+ if(rasterLayer)rasterLayer.setOpacity(rasterOpacity);
+});
+
+/* Start application */
+initialize();
+
+</script>
+</body>
+</html>
