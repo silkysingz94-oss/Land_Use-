@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SILKYSINGZ | Gambia Land Use Intelligence</title>
+<title>SILKYSINGZ | GAMBIA LAND USE INTELLIGENCE</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -15,96 +15,92 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <style>
-:root {
-  --red:#c82032;
-  --blue:#174c91;
-  --green:#16834a;
-  --dark:#152438;
-  --panel:#ffffff;
-  --bg:#eef2f6;
-  --border:#dce3eb;
-  --muted:#697789;
+:root{
+ --red:#c82032;--blue:#174c91;--green:#16834a;
+ --dark:#152438;--border:#dce3eb;--muted:#697789;
 }
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark);overflow:hidden}
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ font-family:Arial,Helvetica,sans-serif;background:#eef2f6;color:var(--dark)
+}
 header{
-  height:72px;background:linear-gradient(90deg,#c82032 0 25%,#fff 25% 50%,#174c91 50% 75%,#16834a 75%);
-  border-bottom:1px solid #d6dce5;position:relative;z-index:1000;
+ height:72px;
+ background:linear-gradient(90deg,#c82032 0 25%,#fff 25% 50%,#174c91 50% 75%,#16834a 75%);
+ border-bottom:1px solid #d6dce5;
 }
 .header-inner{
-  height:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:8px 18px;background:rgba(255,255,255,.94);
+ height:100%;display:flex;align-items:center;justify-content:space-between;
+ padding:8px 18px;background:rgba(255,255,255,.95)
 }
-.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.6px}
+.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.5px}
 .brand p{font-size:11px;color:#64748b;margin:5px 0 0}
-.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.header-tag{background:#edf3fa;border:1px solid #d8e2ef;border-radius:20px;padding:7px 11px;font-size:11px;font-weight:bold}
+.header-tag{
+ background:#edf3fa;border:1px solid #d8e2ef;border-radius:20px;
+ padding:7px 11px;font-size:11px;font-weight:bold
+}
 main{
-  height:calc(100vh - 72px - 46px);
-  display:grid;grid-template-columns:minmax(260px,1fr) minmax(400px,1fr) minmax(280px,1fr);
-  gap:8px;padding:8px;
+ height:calc(100vh - 118px);
+ display:grid;grid-template-columns:minmax(260px,1fr) minmax(400px,1fr) minmax(280px,1fr);
+ gap:8px;padding:8px
 }
 .panel{
-  background:var(--panel);border:1px solid var(--border);border-radius:9px;
-  min-height:0;overflow-y:auto;overflow-x:hidden;
-  scrollbar-width:thin;scrollbar-color:#aebaca transparent;
+ background:#fff;border:1px solid var(--border);border-radius:9px;
+ min-height:0;overflow-y:auto;overflow-x:hidden;
+ scrollbar-width:thin;scrollbar-color:#aebaca transparent
 }
 .panel::-webkit-scrollbar{width:6px}
 .panel::-webkit-scrollbar-thumb{background:#b8c4d2;border-radius:5px}
 .panel-title{
-  padding:13px 14px;border-bottom:1px solid var(--border);
-  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;
-  position:sticky;top:0;background:#fff;z-index:10;
+ padding:13px 14px;border-bottom:1px solid var(--border);
+ font-size:13px;font-weight:800;letter-spacing:.5px;
+ position:sticky;top:0;background:#fff;z-index:10
 }
 .section{padding:12px 14px;border-bottom:1px solid #edf0f4}
 .section h3{font-size:12px;margin:0 0 10px;color:#334155}
 label{font-size:11px;color:#64748b;display:block;margin:9px 0 5px;font-weight:bold}
 select,input[type=range]{
-  width:100%;border:1px solid #cfd8e3;border-radius:5px;padding:9px;
-  background:white;color:#243449;font-size:12px;
+ width:100%;border:1px solid #cfd8e3;border-radius:5px;
+ padding:9px;background:#fff;color:#243449;font-size:12px
 }
 button{
-  border:0;border-radius:5px;padding:9px 11px;font-size:11px;font-weight:bold;
-  cursor:pointer;background:var(--blue);color:white;
+ border:0;border-radius:5px;padding:9px 11px;font-size:11px;
+ font-weight:bold;cursor:pointer;background:var(--blue);color:white
 }
 button.secondary{background:#e8edf4;color:#25364c}
 button.green{background:var(--green)}
-button.red{background:var(--red)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .btn-row button{flex:1}
 .status{
-  font-size:11px;padding:9px 10px;border-radius:5px;background:#eff5fb;
-  color:#34516e;line-height:1.5;overflow-wrap:anywhere;
+ font-size:11px;padding:9px 10px;border-radius:5px;
+ background:#eff5fb;color:#34516e;line-height:1.5;overflow-wrap:anywhere
 }
 .status.error{background:#fff0f0;color:#a51f2b}
 .status.success{background:#eaf8ef;color:#17643a}
 .status.warning{background:#fff8e7;color:#805a13}
 #mapPanel{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #mapToolbar{
-  min-height:43px;background:#fff;border-bottom:1px solid var(--border);
-  padding:7px 9px;display:flex;align-items:center;justify-content:space-between;
-  gap:8px;z-index:500;flex-wrap:wrap;
+ min-height:43px;background:#fff;border-bottom:1px solid var(--border);
+ padding:7px 9px;display:flex;align-items:center;justify-content:space-between;
+ gap:8px;z-index:500;flex-wrap:wrap
 }
 #mapToolbar span{font-size:11px;font-weight:bold}
-#map{width:100%;height:100%;min-height:0;flex:1;background:#e8edf2}
+#map{width:100%;height:100%;min-height:0;flex:1;background:#fff}
+#mapStatus{
+ position:absolute;top:53px;left:12px;z-index:700;background:#fff;
+ padding:7px 10px;border-radius:5px;font-size:10px;
+ box-shadow:0 1px 5px #0002;max-width:80%
+}
 .map-legend{
-  position:absolute;bottom:18px;left:12px;z-index:700;background:white;
-  padding:10px;border-radius:6px;box-shadow:0 1px 7px #0002;font-size:10px;
-  max-width:180px;line-height:1.6;
+ position:absolute;bottom:18px;left:12px;z-index:700;background:#fff;
+ padding:10px;border-radius:6px;box-shadow:0 1px 7px #0002;
+ font-size:10px;line-height:1.6
 }
 .legend-item{display:flex;align-items:center;gap:7px}
 .swatch{width:12px;height:12px;border-radius:2px;display:inline-block}
-#mapStatus{
-  position:absolute;top:53px;left:12px;z-index:700;background:#fff;
-  padding:7px 10px;border-radius:5px;font-size:10px;box-shadow:0 1px 5px #0002;
-  max-width:75%;
-}
 .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-.kpi{
-  padding:11px;border:1px solid var(--border);border-radius:7px;
-  background:#fbfcfe;min-width:0;
-}
+.kpi{padding:11px;border:1px solid var(--border);border-radius:7px;background:#fbfcfe}
 .kpi .name{font-size:10px;color:#64748b;font-weight:bold}
 .kpi .value{font-size:19px;font-weight:800;margin-top:6px;overflow-wrap:anywhere}
 .kpi .unit{font-size:10px;color:#7b8795;margin-top:3px}
@@ -117,1257 +113,1048 @@ th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #edf0f4}
 th{background:#f5f7fa;color:#526174}
 td:last-child{text-align:right;font-weight:bold}
 footer{
-  height:46px;background:#14243a;color:#e6edf6;display:flex;align-items:center;
-  justify-content:space-between;padding:7px 16px;font-size:10px;gap:8px;
+ height:46px;background:#14243a;color:#e6edf6;display:flex;
+ align-items:center;justify-content:space-between;padding:7px 16px;
+ font-size:10px;gap:8px
 }
-footer span{opacity:.9}
 .leaflet-container{font-family:Arial,sans-serif}
-.leaflet-control-layers{font-size:11px}
 @media(max-width:1000px){
-  body{overflow:auto}
-  main{height:auto;min-height:calc(100vh - 118px);grid-template-columns:1fr}
-  .panel{min-height:300px;max-height:500px}
-  #mapPanel{height:550px;min-height:550px}
-  #map{min-height:0}
-  footer{height:auto;min-height:46px;flex-wrap:wrap}
+ body{overflow:auto}
+ main{height:auto;min-height:calc(100vh - 118px);grid-template-columns:1fr}
+ .panel{min-height:300px;max-height:500px}
+ #mapPanel{height:550px;min-height:550px}
+ footer{height:auto;min-height:46px;flex-wrap:wrap}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>SILKYSINGZ | LAND USE INTELLIGENCE</h1>
-      <p>THE GAMBIA • LAND USE / LAND COVER MONITORING • 2000–2025</p>
-    </div>
-    <div class="header-right">
-      <span class="header-tag">NATIONAL GEOINTELLIGENCE</span>
-      <span class="header-tag" id="yearTag">YEAR: 2025</span>
-    </div>
+ <div class="header-inner">
+  <div class="brand">
+   <h1>SILKYSINGZ | LAND USE INTELLIGENCE</h1>
+   <p>THE GAMBIA • LAND USE / LAND COVER MONITORING • 2000–2025</p>
   </div>
+  <span class="header-tag">THE GAMBIA • NATIONAL COVERAGE</span>
+ </div>
 </header>
 
 <main>
-  <!-- LEFT PANEL -->
-  <aside class="panel" id="controlsPanel">
-    <div class="panel-title">Controls & Geographic Selection</div>
 
-    <div class="section">
-      <h3>Administrative area</h3>
+<!-- LEFT CONTROLS -->
+<aside class="panel">
+ <div class="panel-title">CONTROLS & GEOGRAPHIC SELECTION</div>
 
-      <label for="lgaSelect">LGA / Region</label>
-      <select id="lgaSelect">
-        <option value="">Loading areas...</option>
-      </select>
+ <div class="section">
+  <h3>Administrative selection</h3>
+  <label>LGA / Region</label>
+  <select id="lgaSelect"><option value="">Loading...</option></select>
 
-      <label for="districtSelect">District</label>
-      <select id="districtSelect" disabled>
-        <option value="">All districts</option>
-      </select>
+  <label>District</label>
+  <select id="districtSelect" disabled><option value="">All districts</option></select>
 
-      <label for="wardSelect">Ward</label>
-      <select id="wardSelect" disabled>
-        <option value="">All wards</option>
-      </select>
+  <label>Ward</label>
+  <select id="wardSelect" disabled><option value="">All wards</option></select>
 
-      <div class="btn-row">
-        <button id="applyBtn">Apply selection</button>
-        <button class="secondary" id="resetBtn">Reset</button>
-      </div>
-      <div style="margin-top:10px" id="selectionStatus" class="status">
-        Waiting for geographic data.
-      </div>
-    </div>
+  <div class="btn-row">
+   <button id="applyBtn">Apply selection</button>
+   <button id="resetBtn" class="secondary">Reset</button>
+  </div>
+  <div id="selectionStatus" class="status" style="margin-top:10px">
+   Loading administrative boundaries...
+  </div>
+ </div>
 
-    <div class="section">
-      <h3>Land use / land cover year</h3>
-      <label for="yearSelect">Select raster year</label>
-      <select id="yearSelect">
-        <option value="2000">2000</option>
-        <option value="2003">2003</option>
-        <option value="2005">2005</option>
-        <option value="2010">2010</option>
-        <option value="2013">2013</option>
-        <option value="2015">2015</option>
-        <option value="2016">2016</option>
-        <option value="2020">2020</option>
-        <option value="2023">2023</option>
-        <option value="2024">2024</option>
-        <option value="2025" selected>2025 (latest available)</option>
-      </select>
+ <div class="section">
+  <h3>Land-use / land-cover year</h3>
+  <label>Raster year</label>
+  <select id="yearSelect">
+   <option>2000</option><option>2003</option><option>2005</option>
+   <option>2010</option><option>2013</option><option>2015</option>
+   <option>2016</option><option>2020</option><option>2023</option>
+   <option>2024</option><option selected>2025</option>
+  </select>
 
-      <label for="opacitySlider">Raster opacity: <span id="opacityValue">80%</span></label>
-      <input id="opacitySlider" type="range" min="10" max="100" value="80">
+  <label>Raster opacity: <span id="opacityValue">85%</span></label>
+  <input type="range" id="opacitySlider" min="10" max="100" value="85">
 
-      <div class="btn-row">
-        <button id="loadRasterBtn">Load selected year</button>
-        <button id="fitBtn" class="secondary">Zoom to area</button>
-      </div>
-      <div id="rasterStatus" class="status" style="margin-top:10px">
-        Raster not loaded.
-      </div>
-    </div>
+  <div class="btn-row">
+   <button id="loadRasterBtn">Load year</button>
+   <button id="fitBtn" class="secondary">Fit Gambia</button>
+  </div>
+  <div id="rasterStatus" class="status" style="margin-top:10px">
+   Raster not loaded.
+  </div>
+ </div>
 
-    <div class="section">
-      <h3>Map display</h3>
-      <label><input type="checkbox" id="showEA" checked> Show selected EA boundaries</label>
-      <label><input type="checkbox" id="showRaster" checked> Show land-use raster</label>
-      <label><input type="checkbox" id="showLabels"> Show EA labels</label>
-      <label><input type="checkbox" id="showMask" checked> Hide everything outside selected area</label>
-      <div class="status" style="margin-top:9px">
-        When an area is selected, the map is masked to that area. Raster and boundary visibility can be controlled independently.
-      </div>
-    </div>
+ <div class="section">
+  <h3>Map display</h3>
+  <label><input type="checkbox" id="showEA" checked> Show EA boundaries</label>
+  <label><input type="checkbox" id="showRaster" checked> Show land-use raster</label>
+  <label><input type="checkbox" id="showLabels"> Show EA labels</label>
+  <div class="status" style="margin-top:8px">
+   The map is permanently restricted to the national footprint of The Gambia. Administrative selection does not change the national map extent.
+  </div>
+ </div>
 
-    <div class="section">
-      <h3>Data and exports</h3>
-      <div class="btn-row">
-        <button class="green" id="exportCSV">Export statistics CSV</button>
-        <button class="green" id="exportGeoJSON">Export selected GeoJSON</button>
-      </div>
-      <div class="btn-row">
-        <button class="secondary" id="exportClassCSV">Export land-cover classes</button>
-      </div>
-      <div id="dataStatus" class="status" style="margin-top:10px">
-        Source: GitHub repository.
-      </div>
-    </div>
+ <div class="section">
+  <h3>Exports</h3>
+  <div class="btn-row">
+   <button class="green" id="exportCSV">Statistics CSV</button>
+   <button class="green" id="exportGeoJSON">Selected GeoJSON</button>
+  </div>
+  <div class="btn-row">
+   <button class="secondary" id="exportClassCSV">Land-cover CSV</button>
+  </div>
+  <div id="dataStatus" class="status" style="margin-top:9px">GitHub source.</div>
+ </div>
 
-    <div class="section">
-      <h3>Land-cover class legend</h3>
-      <div class="legend-item"><span class="swatch" style="background:#2878bd"></span> Water</div>
-      <div class="legend-item"><span class="swatch" style="background:#d73027"></span> Built-up</div>
-      <div class="legend-item"><span class="swatch" style="background:#1a9850"></span> Vegetation</div>
-      <div class="legend-item"><span class="swatch" style="background:#fdae61"></span> Cropland</div>
-      <div class="legend-item"><span class="swatch" style="background:#b8a58b"></span> Bare land</div>
-      <div class="legend-item"><span class="swatch" style="background:#80cdc1"></span> Wetlands</div>
-      <p style="font-size:10px;color:#64748b;line-height:1.5">
-        Class colours are based on the class IDs configured in this application. Confirm that the raster uses the same coding.
-      </p>
-    </div>
-  </aside>
+ <div class="section">
+  <h3>Land-cover legend</h3>
+  <div class="legend-item"><span class="swatch" style="background:#2878bd"></span>Water</div>
+  <div class="legend-item"><span class="swatch" style="background:#d73027"></span>Built-up</div>
+  <div class="legend-item"><span class="swatch" style="background:#1a9850"></span>Vegetation</div>
+  <div class="legend-item"><span class="swatch" style="background:#fdae61"></span>Cropland</div>
+  <div class="legend-item"><span class="swatch" style="background:#b8a58b"></span>Bare land</div>
+  <div class="legend-item"><span class="swatch" style="background:#80cdc1"></span>Wetlands</div>
+ </div>
+</aside>
 
-  <!-- MAP -->
-  <section class="panel" id="mapPanel">
-    <div id="mapToolbar">
-      <span id="mapTitle">THE GAMBIA | NATIONAL LAND USE</span>
-      <span id="mapAreaName">All areas</span>
-    </div>
-    <div id="mapStatus">Initialising map...</div>
-    <div id="map"></div>
-    <div class="map-legend">
-      <strong>LAND COVER CLASSES</strong>
-      <div class="legend-item"><span class="swatch" style="background:#2878bd"></span>Water</div>
-      <div class="legend-item"><span class="swatch" style="background:#d73027"></span>Built-up</div>
-      <div class="legend-item"><span class="swatch" style="background:#1a9850"></span>Vegetation</div>
-      <div class="legend-item"><span class="swatch" style="background:#fdae61"></span>Cropland</div>
-      <div class="legend-item"><span class="swatch" style="background:#b8a58b"></span>Bare land</div>
-      <div class="legend-item"><span class="swatch" style="background:#80cdc1"></span>Wetlands</div>
-    </div>
-  </section>
+<!-- MAP -->
+<section class="panel" id="mapPanel">
+ <div id="mapToolbar">
+  <span>LAND USE / LAND COVER MAP OF THE GAMBIA</span>
+  <span id="mapAreaName">NATIONAL EXTENT</span>
+ </div>
+ <div id="mapStatus">Initialising map...</div>
+ <div id="map"></div>
+ <div class="map-legend">
+  <strong>LAND COVER</strong>
+  <div class="legend-item"><span class="swatch" style="background:#2878bd"></span>Water</div>
+  <div class="legend-item"><span class="swatch" style="background:#d73027"></span>Built-up</div>
+  <div class="legend-item"><span class="swatch" style="background:#1a9850"></span>Vegetation</div>
+  <div class="legend-item"><span class="swatch" style="background:#fdae61"></span>Cropland</div>
+  <div class="legend-item"><span class="swatch" style="background:#b8a58b"></span>Bare land</div>
+  <div class="legend-item"><span class="swatch" style="background:#80cdc1"></span>Wetlands</div>
+ </div>
+</section>
 
-  <!-- RIGHT PANEL -->
-  <aside class="panel" id="analyticsPanel">
-    <div class="panel-title">Statistics & Spatial Analytics</div>
+<!-- RIGHT ANALYTICS -->
+<aside class="panel">
+ <div class="panel-title">STATISTICS & SPATIAL ANALYTICS</div>
 
-    <div class="section">
-      <h3>Selected geographic coverage</h3>
-      <div id="analysisArea" class="status">All areas of The Gambia</div>
-    </div>
+ <div class="section">
+  <h3>Current analysis area</h3>
+  <div id="analysisArea" class="status">All of The Gambia</div>
+ </div>
 
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="name">SELECTED EAs</div>
-        <div class="value" id="kpiEAs">—</div>
-        <div class="unit">Enumeration areas</div>
-      </div>
-      <div class="kpi">
-        <div class="name">LAND AREA</div>
-        <div class="value" id="kpiArea">—</div>
-        <div class="unit">km², where available</div>
-      </div>
-      <div class="kpi">
-        <div class="name">POPULATION</div>
-        <div class="value" id="kpiPopulation">—</div>
-        <div class="unit">From available EA attributes</div>
-      </div>
-      <div class="kpi">
-        <div class="name">HOUSEHOLDS</div>
-        <div class="value" id="kpiHouseholds">—</div>
-        <div class="unit">From available EA attributes</div>
-      </div>
-      <div class="kpi">
-        <div class="name">COMPOUNDS</div>
-        <div class="value" id="kpiCompounds">—</div>
-        <div class="unit">From available EA attributes</div>
-      </div>
-      <div class="kpi">
-        <div class="name">RASTER YEAR</div>
-        <div class="value" id="kpiYear">2025</div>
-        <div class="unit">Selected land-cover layer</div>
-      </div>
-    </div>
+ <div class="kpi-grid">
+  <div class="kpi"><div class="name">SELECTED EAs</div><div class="value" id="kpiEAs">—</div><div class="unit">Enumeration areas</div></div>
+  <div class="kpi"><div class="name">AREA</div><div class="value" id="kpiArea">—</div><div class="unit">km², if available</div></div>
+  <div class="kpi"><div class="name">POPULATION</div><div class="value" id="kpiPopulation">—</div><div class="unit">Available EA attributes</div></div>
+  <div class="kpi"><div class="name">HOUSEHOLDS</div><div class="value" id="kpiHouseholds">—</div><div class="unit">Available EA attributes</div></div>
+  <div class="kpi"><div class="name">COMPOUNDS</div><div class="value" id="kpiCompounds">—</div><div class="unit">Available EA attributes</div></div>
+  <div class="kpi"><div class="name">RASTER YEAR</div><div class="value" id="kpiYear">2025</div><div class="unit">Selected year</div></div>
+ </div>
 
-    <div class="chart-section">
-      <h3>Land-cover class distribution</h3>
-      <div class="chart-wrap tall"><canvas id="classChart"></canvas></div>
-      <div id="classSummary" class="status" style="margin-top:8px">
-        Load a raster to calculate class distribution.
-      </div>
-    </div>
+ <div class="chart-section">
+  <h3>Land-cover class distribution</h3>
+  <div class="chart-wrap tall"><canvas id="classChart"></canvas></div>
+  <div id="classSummary" class="status" style="margin-top:8px">Waiting for raster statistics.</div>
+ </div>
 
-    <div class="chart-section">
-      <h3>Land-cover composition (%)</h3>
-      <div class="chart-wrap"><canvas id="compositionChart"></canvas></div>
-    </div>
+ <div class="chart-section">
+  <h3>Land-cover composition (%)</h3>
+  <div class="chart-wrap"><canvas id="compositionChart"></canvas></div>
+ </div>
 
-    <div class="chart-section">
-      <h3>Available EA attributes</h3>
-      <div class="chart-wrap"><canvas id="attributeChart"></canvas></div>
-    </div>
+ <div class="chart-section">
+  <h3>EA attribute comparison</h3>
+  <div class="chart-wrap"><canvas id="attributeChart"></canvas></div>
+ </div>
 
-    <div class="chart-section">
-      <h3>Selected EA distribution by district</h3>
-      <div class="chart-wrap"><canvas id="districtChart"></canvas></div>
-    </div>
+ <div class="chart-section">
+  <h3>Selected EAs by district</h3>
+  <div class="chart-wrap"><canvas id="districtChart"></canvas></div>
+ </div>
 
-    <div class="section">
-      <h3>Land-cover statistics</h3>
-      <table>
-        <thead><tr><th>Class</th><th>Sampled pixels</th><th>Share</th></tr></thead>
-        <tbody id="classTable">
-          <tr><td colspan="3">No raster statistics available.</td></tr>
-        </tbody>
-      </table>
-    </div>
+ <div class="section">
+  <h3>Land-cover statistics</h3>
+  <table>
+   <thead><tr><th>Class</th><th>Samples</th><th>Share</th></tr></thead>
+   <tbody id="classTable"><tr><td colspan="3">No raster statistics.</td></tr></tbody>
+  </table>
+ </div>
 
-    <div class="section">
-      <h3>Attribute summary</h3>
-      <table>
-        <tbody id="attributeTable">
-          <tr><td>Waiting for data</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
+ <div class="section">
+  <h3>Attribute summary</h3>
+  <table><tbody id="attributeTable"><tr><td>Waiting for data</td><td>—</td></tr></tbody></table>
+ </div>
 
-    <div class="section">
-      <h3>Methodology and data notes</h3>
-      <div class="status">
-        Raster class summaries are calculated from a spatial sample of raster pixels within the selected geographic boundary. They are estimates based on sampled pixels, not a full-resolution pixel count. EA population, household, compound and area totals are calculated from matching attributes in the GeoJSON where those fields exist. Missing attributes are not treated as zero.
-      </div>
-    </div>
-  </aside>
+ <div class="section">
+  <h3>Methodology</h3>
+  <div class="status">
+   The national map mask is generated from the combined EA polygons. Land-cover statistics are based on sampled raster pixels inside the selected administrative area. EA totals are calculated from matching GeoJSON attributes. Raster sampling results are estimates, not full-resolution pixel counts.
+  </div>
+ </div>
+</aside>
 </main>
 
 <footer>
-  <span>Produced by Ansu Singhateh</span>
-  <span>GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics</span>
-  <span>SILKYSINGZ GEOAI • Research and educational use</span>
+ <span>Produced by Ansu Singhateh</span>
+ <span>GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics</span>
+ <span>SILKYSINGZ GEOAI • Research and educational use</span>
 </footer>
 
 <script>
-/* =========================================================
-   DATA SOURCES
-========================================================= */
+/* ======================================================
+   SOURCES AND CONFIGURATION
+====================================================== */
 
-const REPO = "https://raw.githubusercontent.com/silkysingz94-oss/Land_Use-/main/";
+const REPO="https://raw.githubusercontent.com/silkysingz94-oss/Land_Use-/main/";
 
-const GEOJSON_URLS = [
-  REPO + "Census_EAs_Geo.json",
-  "https://cdn.jsdelivr.net/gh/silkysingz94-oss/Land_Use-@main/Census_EAs_Geo.json"
+const GEOJSON_URLS=[
+ REPO+"Census_EAs_Geo.json",
+ "https://cdn.jsdelivr.net/gh/silkysingz94-oss/Land_Use-@main/Census_EAs_Geo.json"
 ];
 
-const RASTER_URL = year => REPO + "Gambia_LULC_" + year + ".tif";
+const rasterURL=year=>REPO+"Gambia_LULC_"+year+".tif";
 
-const YEARS = [2000,2003,2005,2010,2013,2015,2016,2020,2023,2024,2025];
-
-const CLASSES = {
-  0:{name:"Water",color:"#2878bd"},
-  1:{name:"Built-up",color:"#d73027"},
-  2:{name:"Vegetation",color:"#1a9850"},
-  3:{name:"Cropland",color:"#fdae61"},
-  4:{name:"Bare land",color:"#b8a58b"},
-  5:{name:"Wetlands",color:"#80cdc1"}
+const CLASSES={
+ 0:{name:"Water",color:"#2878bd"},
+ 1:{name:"Built-up",color:"#d73027"},
+ 2:{name:"Vegetation",color:"#1a9850"},
+ 3:{name:"Cropland",color:"#fdae61"},
+ 4:{name:"Bare land",color:"#b8a58b"},
+ 5:{name:"Wetlands",color:"#80cdc1"}
 };
 
-/* Change these aliases if your GeoJSON uses different names. */
-const FIELD_ALIASES = {
-  lga:["lganame","lga_name","lga","localgov","local_gov","localgovernment","local_government","region"],
-  district:["distname","districtname","district_name","district","dist_name"],
-  ward:["wardname","ward_name","ward"],
-  population:["enum_pop","census_pop_23","census_pop","population","pop","total_population","sum_pop","pop_2024","pop_2013"],
-  households:["enum_hhs","census_hhs_23","census_hhs","households","hh","total_households","sum_hhs","hhs"],
-  compounds:["comp_map","compounds","compound","no_of_compounds","total_compounds","count_compounds"],
-  area:["area_sqkm","area_km2","area_km","areakm2","shape_area","area_sq_km","area"]
+const ALIASES={
+ lga:["lganame","lga_name","lga","localgov","local_gov","localgovernment","local_government","region"],
+ district:["distname","districtname","district_name","district","dist_name"],
+ ward:["wardname","ward_name","ward"],
+ population:["enum_pop","census_pop_23","census_pop","population","pop","total_population","sum_pop"],
+ households:["enum_hhs","census_hhs_23","census_hhs","households","hh","total_households","sum_hhs"],
+ compounds:["comp_map","compounds","compound","no_of_compounds","total_compounds"],
+ area:["area_sqkm","area_km2","area_km","areakm2","shape_area","area_sq_km","area"]
 };
 
-/* =========================================================
-   APPLICATION STATE
-========================================================= */
+const $=id=>document.getElementById(id);
 
-let allFeatures = [];
-let selectedFeatures = [];
-let selectedLGA = "";
-let selectedDistrict = "";
-let selectedWard = "";
-let detectedFields = {};
-let currentRaster = null;
-let rasterLayer = null;
-let eaLayer = null;
-let labelLayer = null;
-let classStats = [];
-let charts = {};
-let maskCanvas = null;
-let maskContext = null;
-let currentYear = 2025;
-let currentOpacity = 0.8;
-let rasterLoading = false;
+let allFeatures=[];
+let selectedFeatures=[];
+let fields={};
+let raster=null;
+let rasterLayer=null;
+let eaLayer=null;
+let labelLayer=null;
+let charts={};
+let classStats=[];
+let currentYear=2025;
+let currentOpacity=.85;
+let busy=false;
+let countryBounds=null;
+let maskCanvas=null;
+let maskCtx=null;
 
-const $ = id => document.getElementById(id);
+/* ======================================================
+   HELPERS
+====================================================== */
 
-function setStatus(id,message,type="") {
-  const el=$(id);
-  el.textContent=message;
-  el.className="status"+(type?" "+type:"");
+function status(id,msg,type=""){
+ const el=$(id);
+ el.textContent=msg;
+ el.className="status"+(type?" "+type:"");
 }
 
-function numberFormat(value,digits=0) {
-  if(!Number.isFinite(Number(value))) return "—";
-  return Number(value).toLocaleString("en-US",{
-    maximumFractionDigits:digits,
-    minimumFractionDigits:digits
-  });
+function fmt(v,d=0){
+ if(v===null||v===undefined||!Number.isFinite(Number(v)))return "—";
+ return Number(v).toLocaleString("en-US",{maximumFractionDigits:d});
 }
 
-function normalizeKey(value) {
-  return String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function key(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+
+function findField(properties,aliases){
+ const keys=Object.keys(properties||{});
+ for(const alias of aliases){
+  const found=keys.find(k=>key(k)===key(alias));
+  if(found)return found;
+ }
+ return null;
 }
 
-function findField(properties,aliases) {
-  if(!properties) return null;
-  const keys=Object.keys(properties);
-  for(const alias of aliases) {
-    const found=keys.find(k=>normalizeKey(k)===normalizeKey(alias));
-    if(found) return found;
-  }
-  return null;
+function detectFields(){
+ const p=allFeatures.find(f=>f.properties)?.properties||{};
+ Object.keys(ALIASES).forEach(k=>fields[k]=findField(p,ALIASES[k]));
 }
 
-function getValue(feature,field) {
-  return field ? feature.properties?.[field] : null;
+function val(f,k){return fields[k]?f.properties?.[fields[k]]:null;}
+
+function numeric(v){
+ if(v===null||v===undefined||v==="")return null;
+ const n=Number(String(v).replace(/,/g,""));
+ return Number.isFinite(n)?n:null;
 }
 
-function numericValue(value) {
-  if(value===null || value===undefined || value==="") return null;
-  const n=Number(String(value).replace(/,/g,""));
-  return Number.isFinite(n) ? n : null;
+function sum(features,k){
+ if(!fields[k])return null;
+ let total=0,found=false;
+ features.forEach(f=>{
+  const n=numeric(val(f,k));
+  if(n!==null){total+=n;found=true;}
+ });
+ return found?total:null;
 }
 
-function sumField(features,field) {
-  if(!field) return null;
-  let total=0,found=false;
-  features.forEach(f=>{
-    const n=numericValue(getValue(f,field));
-    if(n!==null){total+=n;found=true;}
-  });
-  return found?total:null;
+function unique(features,k){
+ if(!fields[k])return [];
+ return [...new Set(features.map(f=>String(val(f,k)??"").trim()).filter(Boolean))]
+ .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 }
 
-function uniqueValues(features,field) {
-  if(!field) return [];
-  return [...new Set(features.map(f=>String(getValue(f,field)??"").trim()).filter(Boolean))]
-    .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+function fillSelect(id,values,label){
+ const s=$(id);
+ s.innerHTML="";
+ const o=document.createElement("option");
+ o.value="";o.textContent=label;s.appendChild(o);
+ values.forEach(v=>{
+  const op=document.createElement("option");
+  op.value=v;op.textContent=v;s.appendChild(op);
+ });
 }
 
-function detectFields() {
-  const sample=allFeatures.find(f=>f.properties)?.properties||{};
-  Object.keys(FIELD_ALIASES).forEach(key=>{
-    detectedFields[key]=findField(sample,FIELD_ALIASES[key]);
-  });
-}
+/* ======================================================
+   MAP AND BASEMAPS
+====================================================== */
 
-/* =========================================================
-   MAP SETUP
-========================================================= */
+const map=L.map("map",{
+ preferCanvas:true,
+ zoomControl:true,
+ maxZoom:17,
+ minZoom:6,
+ maxBoundsViscosity:1
+}).setView([13.45,-15.5],8);
 
-const map=L.map("map",{preferCanvas:true,zoomControl:true}).setView([13.45,-15.5],8);
-
-const baseLayers={
-  "OpenStreetMap":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    attribution:"© OpenStreetMap contributors",maxZoom:19
-  }),
-  "Esri Satellite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
-    attribution:"Tiles © Esri",maxZoom:19
-  }),
-  "Esri Hybrid":L.layerGroup([
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
-      attribution:"Tiles © Esri"
-    }),
-    L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{
-      attribution:"Esri labels"
-    })
-  ]),
-  "Carto Light":L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
-    attribution:"© OpenStreetMap © CARTO"
-  }),
-  "Carto Dark":L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
-    attribution:"© OpenStreetMap © CARTO"
-  })
+const base={
+ "OpenStreetMap":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:"© OpenStreetMap contributors",maxZoom:19
+ }),
+ "Esri Satellite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+  attribution:"Tiles © Esri",maxZoom:19
+ }),
+ "Esri Hybrid":L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"),
+  L.tileLayer("https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}")
+ ]),
+ "Carto Light":L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"),
+ "Carto Dark":L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png")
 };
-
-baseLayers["OpenStreetMap"].addTo(map);
-L.control.layers(baseLayers,null,{collapsed:true,position:"topright"}).addTo(map);
+base["OpenStreetMap"].addTo(map);
+L.control.layers(base,null,{collapsed:true}).addTo(map);
 
 map.createPane("rasterPane");
 map.getPane("rasterPane").style.zIndex=350;
-
 map.createPane("maskPane");
 map.getPane("maskPane").style.zIndex=450;
 map.getPane("maskPane").style.pointerEvents="none";
-
 map.createPane("boundaryPane");
 map.getPane("boundaryPane").style.zIndex=460;
 
-/* White mask with transparent holes for the selected area. */
-function initialiseMask() {
-  maskCanvas=L.DomUtil.create("canvas","area-mask",map.getPane("maskPane"));
-  maskCanvas.style.position="absolute";
-  maskCanvas.style.top="0";
-  maskCanvas.style.left="0";
-  maskCanvas.style.pointerEvents="none";
-  maskContext=maskCanvas.getContext("2d");
-  resizeMask();
+/* ======================================================
+   COUNTRY-ONLY MASK
+   The white canvas covers everything outside The Gambia.
+   The holes are drawn from ALL national EA polygons,
+   not from the currently selected administrative area.
+====================================================== */
+
+function initMask(){
+ maskCanvas=L.DomUtil.create("canvas","country-mask",map.getPane("maskPane"));
+ maskCanvas.style.position="absolute";
+ maskCanvas.style.left="0";
+ maskCanvas.style.top="0";
+ maskCanvas.style.pointerEvents="none";
+ maskCtx=maskCanvas.getContext("2d");
+ resizeMask();
 }
 
-function resizeMask() {
-  if(!maskCanvas) return;
-  const size=map.getSize();
-  const ratio=window.devicePixelRatio||1;
-  maskCanvas.width=Math.round(size.x*ratio);
-  maskCanvas.height=Math.round(size.y*ratio);
-  maskCanvas.style.width=size.x+"px";
-  maskCanvas.style.height=size.y+"px";
-  maskContext.setTransform(ratio,0,0,ratio,0,0);
-  redrawMask();
+function resizeMask(){
+ if(!maskCanvas)return;
+ const size=map.getSize();
+ const ratio=window.devicePixelRatio||1;
+ maskCanvas.width=Math.round(size.x*ratio);
+ maskCanvas.height=Math.round(size.y*ratio);
+ maskCanvas.style.width=size.x+"px";
+ maskCanvas.style.height=size.y+"px";
+ maskCtx.setTransform(ratio,0,0,ratio,0,0);
+ drawCountryMask();
 }
 
-function drawRing(ctx,ring) {
-  if(!ring || ring.length<3) return;
-  ring.forEach((coord,i)=>{
-    const point=map.latLngToContainerPoint([coord[1],coord[0]]);
-    if(i===0)ctx.moveTo(point.x,point.y);
-    else ctx.lineTo(point.x,point.y);
-  });
-  ctx.closePath();
+function drawRing(ring){
+ if(!ring||ring.length<3)return;
+ ring.forEach((coord,i)=>{
+  const p=map.latLngToContainerPoint([coord[1],coord[0]]);
+  if(i===0)maskCtx.moveTo(p.x,p.y);
+  else maskCtx.lineTo(p.x,p.y);
+ });
+ maskCtx.closePath();
 }
 
-function drawGeometry(ctx,geometry) {
-  if(!geometry)return;
-  const type=geometry.type;
-  const c=geometry.coordinates;
-
-  if(type==="Polygon") {
-    c.forEach(r=>drawRing(ctx,r));
-  } else if(type==="MultiPolygon") {
-    c.forEach(poly=>poly.forEach(r=>drawRing(ctx,r)));
-  } else if(type==="GeometryCollection") {
-    (geometry.geometries||[]).forEach(g=>drawGeometry(ctx,g));
-  }
+function drawGeometry(geometry){
+ if(!geometry)return;
+ const c=geometry.coordinates;
+ if(geometry.type==="Polygon"){
+  c.forEach(drawRing);
+ }else if(geometry.type==="MultiPolygon"){
+  c.forEach(poly=>poly.forEach(drawRing));
+ }else if(geometry.type==="GeometryCollection"){
+  geometry.geometries.forEach(drawGeometry);
+ }
 }
 
-function redrawMask() {
-  if(!maskContext || !maskCanvas)return;
-  const size=map.getSize();
-  maskContext.clearRect(0,0,size.x,size.y);
+function drawCountryMask(){
+ if(!maskCtx||!allFeatures.length)return;
 
-  const maskEnabled=$("showMask").checked;
-  if(!maskEnabled || !selectedFeatures.length || selectedFeatures.length===allFeatures.length) {
-    maskCanvas.style.display="none";
-    return;
-  }
+ const size=map.getSize();
+ maskCtx.clearRect(0,0,size.x,size.y);
 
-  maskCanvas.style.display="block";
-  maskContext.globalCompositeOperation="source-over";
-  maskContext.fillStyle="rgba(255,255,255,0.97)";
-  maskContext.fillRect(0,0,size.x,size.y);
+ // Cover the entire map canvas.
+ maskCtx.globalCompositeOperation="source-over";
+ maskCtx.fillStyle="#ffffff";
+ maskCtx.fillRect(0,0,size.x,size.y);
 
-  maskContext.globalCompositeOperation="destination-out";
-  maskContext.beginPath();
-  selectedFeatures.forEach(f=>drawGeometry(maskContext,f.geometry));
-  maskContext.fill("evenodd");
+ // Remove the national footprint from the white cover.
+ maskCtx.globalCompositeOperation="destination-out";
+ maskCtx.beginPath();
 
-  maskContext.globalCompositeOperation="source-over";
+ allFeatures.forEach(f=>drawGeometry(f.geometry));
+
+ try{maskCtx.fill("evenodd");}
+ catch(e){maskCtx.fill();}
+
+ maskCtx.globalCompositeOperation="source-over";
 }
 
-initialiseMask();
+initMask();
+map.on("moveend zoomend resize",drawCountryMask);
+window.addEventListener("resize",resizeMask);
 
-map.on("move zoom resize",redrawMask);
-map.on("moveend zoomend",redrawMask);
-
-/* =========================================================
-   CRS HANDLING
-========================================================= */
+/* ======================================================
+   CRS AND GEOJSON
+====================================================== */
 
 proj4.defs("EPSG:54009",
-  "+proj=moll +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
+ "+proj=moll +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
 );
 
-function getGeoJSONCRS(data) {
-  const name=data?.crs?.properties?.name||"";
-  const match=name.match(/EPSG[:/](\d+)/i);
-  return match?Number(match[1]):4326;
+function getEPSG(data){
+ const name=data?.crs?.properties?.name||"";
+ const m=name.match(/EPSG[:/](\d+)/i);
+ return m?Number(m[1]):4326;
 }
 
-function transformCoordinates(coords,sourceEPSG) {
-  if(sourceEPSG===4326 || !sourceEPSG) return coords;
-  const source="EPSG:"+sourceEPSG;
-  return coords.map(item=>{
-    if(typeof item[0]==="number") {
-      const result=proj4(source,"EPSG:4326",[item[0],item[1]]);
-      return [result[0],result[1],...item.slice(2)];
-    }
-    return transformCoordinates(item,sourceEPSG);
-  });
-}
-
-function transformGeometry(geometry,sourceEPSG) {
-  if(!geometry)return geometry;
-  if(geometry.type==="GeometryCollection") {
-    return {
-      ...geometry,
-      geometries:geometry.geometries.map(g=>transformGeometry(g,sourceEPSG))
-    };
+function transformCoords(coords,epsg){
+ if(epsg===4326)return coords;
+ return coords.map(c=>{
+  if(typeof c[0]==="number"){
+   const p=proj4("EPSG:"+epsg,"EPSG:4326",[c[0],c[1]]);
+   return [p[0],p[1],...c.slice(2)];
   }
-  return {...geometry,coordinates:transformCoordinates(geometry.coordinates,sourceEPSG)};
+  return transformCoords(c,epsg);
+ });
 }
 
-function normaliseGeoJSON(data) {
-  const epsg=getGeoJSONCRS(data);
-  if(!data || !Array.isArray(data.features)) {
-    throw new Error("The file does not contain a valid GeoJSON FeatureCollection.");
+function transformGeom(g,epsg){
+ if(!g)return g;
+ if(g.type==="GeometryCollection"){
+  return {...g,geometries:g.geometries.map(x=>transformGeom(x,epsg))};
+ }
+ return {...g,coordinates:transformCoords(g.coordinates,epsg)};
+}
+
+function prepareGeoJSON(data){
+ if(!data||!Array.isArray(data.features)){
+  throw new Error("Invalid GeoJSON FeatureCollection.");
+ }
+ const epsg=getEPSG(data);
+ return data.features.map(f=>{
+  if(f.geometry)f.geometry=transformGeom(f.geometry,epsg);
+  return f;
+ }).filter(f=>f.geometry&&f.properties);
+}
+
+async function loadGeoJSON(){
+ let last;
+ for(const url of GEOJSON_URLS){
+  try{
+   status("dataStatus","Loading EA boundary data...");
+   const r=await fetch(url,{cache:"no-store"});
+   if(!r.ok)throw new Error("HTTP "+r.status+" from "+url);
+   const txt=(await r.text()).replace(/^\uFEFF/,"").trim();
+   const data=JSON.parse(txt);
+   const features=prepareGeoJSON(data);
+   if(!features.length)throw new Error("No usable EA polygons found.");
+
+   allFeatures=features;
+   selectedFeatures=[...features];
+   detectFields();
+
+   return true;
+  }catch(e){
+   console.warn("GeoJSON source failed:",url,e);
+   last=e;
   }
-  data.features.forEach(f=>{
-    f.geometry=transformGeometry(f.geometry,epsg);
-  });
-  return data.features.filter(f=>f.geometry && f.properties);
+ }
+ throw last||new Error("Could not load national EA data.");
 }
 
-/* =========================================================
-   LOAD GEOJSON
-========================================================= */
+/* ======================================================
+   NATIONAL EXTENT AND MAP RESTRICTION
+====================================================== */
 
-async function fetchGeoJSON() {
-  let lastError=null;
+function establishCountryExtent(){
+ const national=L.geoJSON(allFeatures);
+ countryBounds=national.getBounds();
 
-  for(const url of GEOJSON_URLS) {
-    try {
-      setStatus("dataStatus","Loading geographic data from "+url,"");
-      const response=await fetch(url,{cache:"no-store"});
-      if(!response.ok)throw new Error("HTTP "+response.status+" "+response.statusText);
+ if(!countryBounds||!countryBounds.isValid()){
+  throw new Error("Could not calculate The Gambia's extent from the EA boundaries.");
+ }
 
-      const raw=await response.text();
-      const clean=raw.replace(/^\uFEFF/,"").trim();
+ // A small margin is retained around the national boundary.
+ const padded=countryBounds.pad(0.035);
 
-      if(!clean.startsWith("{")) {
-        throw new Error("The response is not GeoJSON. Check the GitHub file path.");
-      }
+ map.setMaxBounds(padded);
+ map.options.maxBoundsViscosity=1;
 
-      const json=JSON.parse(clean);
-      const features=normaliseGeoJSON(json);
-      if(!features.length)throw new Error("GeoJSON contains no usable features.");
+ // Fit the map to the entire national footprint.
+ map.fitBounds(countryBounds,{padding:[12,12]});
 
-      allFeatures=features;
-      selectedFeatures=[...allFeatures];
-      detectFields();
+ // Use the national extent as the initial maximum map view.
+ map.setMinZoom(Math.max(6,map.getBoundsZoom(countryBounds,false,[12,12])-1));
 
-      setStatus("dataStatus",
-        "Loaded "+numberFormat(allFeatures.length)+" EA features. Geographic data ready.",
-        "success");
-
-      return true;
-    } catch(error) {
-      lastError=error;
-      console.warn("GeoJSON source failed:",url,error);
-    }
-  }
-
-  throw lastError||new Error("Unable to load GeoJSON.");
+ $("mapStatus").textContent="National boundary loaded • "+fmt(allFeatures.length)+" EAs";
+ drawCountryMask();
 }
 
-/* =========================================================
+/* ======================================================
    ADMINISTRATIVE SELECTORS
-========================================================= */
+====================================================== */
 
-function fillSelect(selectId,values,firstLabel) {
-  const select=$(selectId);
-  select.innerHTML="";
-  const first=document.createElement("option");
-  first.value="";
-  first.textContent=firstLabel;
-  select.appendChild(first);
+function initSelectors(){
+ fillSelect("lgaSelect",unique(allFeatures,"lga"),"All LGAs / Regions");
+ fillSelect("districtSelect",[],"All districts");
+ fillSelect("wardSelect",[],"All wards");
 
-  values.forEach(value=>{
-    const option=document.createElement("option");
-    option.value=value;
-    option.textContent=value;
-    select.appendChild(option);
-  });
-}
-
-function initialiseSelectors() {
-  fillSelect("lgaSelect",uniqueValues(allFeatures,detectedFields.lga),"All LGAs / Regions");
-  fillSelect("districtSelect",[],"All districts");
+ $("lgaSelect").addEventListener("change",()=>{
+  const lga=$("lgaSelect").value;
+  const subset=lga?allFeatures.filter(f=>String(val(f,"lga"))===lga):allFeatures;
+  fillSelect("districtSelect",unique(subset,"district"),"All districts");
   fillSelect("wardSelect",[],"All wards");
-  $("districtSelect").disabled=true;
+  $("districtSelect").disabled=!lga||!fields.district;
   $("wardSelect").disabled=true;
+ });
 
-  $("lgaSelect").addEventListener("change",()=>{
-    const lga=$("lgaSelect").value;
-    const subset=lga
-      ?allFeatures.filter(f=>String(getValue(f,detectedFields.lga))===lga)
-      :allFeatures;
-
-    fillSelect("districtSelect",uniqueValues(subset,detectedFields.district),"All districts");
-    fillSelect("wardSelect",[],"All wards");
-    $("districtSelect").disabled=!lga || !detectedFields.district;
-    $("wardSelect").disabled=true;
-  });
-
-  $("districtSelect").addEventListener("change",()=>{
-    const lga=$("lgaSelect").value;
-    const district=$("districtSelect").value;
-
-    let subset=allFeatures;
-    if(lga)subset=subset.filter(f=>String(getValue(f,detectedFields.lga))===lga);
-    if(district)subset=subset.filter(f=>String(getValue(f,detectedFields.district))===district);
-
-    fillSelect("wardSelect",uniqueValues(subset,detectedFields.ward),"All wards");
-    $("wardSelect").disabled=!district || !detectedFields.ward;
-  });
+ $("districtSelect").addEventListener("change",()=>{
+  const lga=$("lgaSelect").value;
+  const dist=$("districtSelect").value;
+  let subset=allFeatures;
+  if(lga)subset=subset.filter(f=>String(val(f,"lga"))===lga);
+  if(dist)subset=subset.filter(f=>String(val(f,"district"))===dist);
+  fillSelect("wardSelect",unique(subset,"ward"),"All wards");
+  $("wardSelect").disabled=!dist||!fields.ward;
+ });
 }
 
-function getSelectionName() {
-  const parts=[];
-  if(selectedLGA)parts.push(selectedLGA);
-  if(selectedDistrict)parts.push(selectedDistrict);
-  if(selectedWard)parts.push(selectedWard);
-  return parts.join(" / ")||"All areas of The Gambia";
+function areaName(){
+ return [$("lgaSelect").value,$("districtSelect").value,$("wardSelect").value]
+ .filter(Boolean).join(" / ")||"All of The Gambia";
 }
 
-function applySelection() {
-  selectedLGA=$("lgaSelect").value;
-  selectedDistrict=$("districtSelect").value;
-  selectedWard=$("wardSelect").value;
+function applySelection(){
+ const lga=$("lgaSelect").value;
+ const dist=$("districtSelect").value;
+ const ward=$("wardSelect").value;
 
-  selectedFeatures=allFeatures.filter(f=>{
-    if(selectedLGA && String(getValue(f,detectedFields.lga))!==selectedLGA)return false;
-    if(selectedDistrict && String(getValue(f,detectedFields.district))!==selectedDistrict)return false;
-    if(selectedWard && String(getValue(f,detectedFields.ward))!==selectedWard)return false;
-    return true;
-  });
+ const subset=allFeatures.filter(f=>{
+  if(lga&&String(val(f,"lga"))!==lga)return false;
+  if(dist&&String(val(f,"district"))!==dist)return false;
+  if(ward&&String(val(f,"ward"))!==ward)return false;
+  return true;
+ });
 
-  if(!selectedFeatures.length) {
-    setStatus("selectionStatus","No EA features match this selection. Check the administrative field names.","error");
-    return;
+ if(!subset.length){
+  status("selectionStatus","No EA features match the selection.","error");
+  return;
+ }
+
+ selectedFeatures=subset;
+ const name=areaName();
+
+ $("mapAreaName").textContent=name;
+ $("analysisArea").textContent=name;
+
+ status("selectionStatus",fmt(subset.length)+" EA features selected. The map still displays the national extent.","success");
+
+ drawEA();
+ updateAnalytics();
+
+ // Do not zoom into a sub-area: preserve the full national map.
+ drawCountryMask();
+}
+
+function resetSelection(){
+ $("lgaSelect").value="";
+ fillSelect("districtSelect",[],"All districts");
+ fillSelect("wardSelect",[],"All wards");
+ $("districtSelect").disabled=true;
+ $("wardSelect").disabled=true;
+
+ selectedFeatures=[...allFeatures];
+ $("mapAreaName").textContent="NATIONAL EXTENT";
+ $("analysisArea").textContent="All of The Gambia";
+
+ status("selectionStatus","National analysis restored.","success");
+ drawEA();
+ updateAnalytics();
+ establishCountryExtent();
+}
+
+/* ======================================================
+   EA BOUNDARIES AND LABELS
+====================================================== */
+
+function drawEA(){
+ if(eaLayer)map.removeLayer(eaLayer);
+ if(labelLayer)map.removeLayer(labelLayer);
+
+ eaLayer=L.geoJSON(selectedFeatures,{
+  pane:"boundaryPane",
+  style:{
+   color:"#263b55",
+   weight:selectedFeatures.length>1000?.35:.9,
+   opacity:.9,
+   fillColor:"#ffffff",
+   fillOpacity:0
+  },
+  onEachFeature:(f,l)=>{
+   const p=f.properties||{};
+   const lines=[];
+   ["lga","district","ward"].forEach(k=>{
+    if(fields[k]&&p[fields[k]]!==undefined){
+     lines.push("<b>"+k.toUpperCase()+":</b> "+p[fields[k]]);
+    }
+   });
+   l.bindPopup("<div style='font-size:11px;line-height:1.6'>"+lines.join("<br>")+"</div>");
   }
+ });
 
-  const name=getSelectionName();
-  $("mapAreaName").textContent=name;
-  $("analysisArea").textContent=name;
-  $("mapTitle").textContent="LAND USE / LAND COVER | "+name.toUpperCase();
+ if($("showEA").checked)eaLayer.addTo(map);
 
-  setStatus("selectionStatus",
-    numberFormat(selectedFeatures.length)+" EA features selected. Map and analytics filtered to this area.",
-    "success");
-
-  drawSelectedFeatures();
-  updateAnalytics();
-  zoomToSelection();
-  redrawMask();
-}
-
-function resetSelection() {
-  $("lgaSelect").value="";
-  $("districtSelect").value="";
-  $("wardSelect").value="";
-  $("districtSelect").disabled=true;
-  $("wardSelect").disabled=true;
-  selectedLGA=selectedDistrict=selectedWard="";
-  selectedFeatures=[...allFeatures];
-
-  $("mapAreaName").textContent="All areas";
-  $("mapTitle").textContent="THE GAMBIA | NATIONAL LAND USE";
-  $("analysisArea").textContent="All areas of The Gambia";
-
-  setStatus("selectionStatus","National view restored.","success");
-  drawSelectedFeatures();
-  updateAnalytics();
-  zoomToSelection();
-  redrawMask();
-}
-
-/* =========================================================
-   DRAW EA FEATURES
-========================================================= */
-
-function drawSelectedFeatures() {
-  if(eaLayer)map.removeLayer(eaLayer);
-  if(labelLayer)map.removeLayer(labelLayer);
-
-  eaLayer=L.geoJSON(selectedFeatures,{
-    pane:"boundaryPane",
-    interactive:true,
-    style:{
-      color:"#273b56",
-      weight:selectedFeatures.length>1000?0.35:0.8,
-      opacity:0.85,
-      fillColor:"#ffffff",
-      fillOpacity:0
-    },
-    onEachFeature:(feature,layer)=>{
-      const p=feature.properties||{};
-      const lines=[];
-
-      ["lga","district","ward"].forEach(key=>{
-        const field=detectedFields[key];
-        if(field && p[field]!==undefined)lines.push("<b>"+key.toUpperCase()+":</b> "+p[field]);
-      });
-
-      Object.entries(p).slice(0,14).forEach(([key,value])=>{
-        if(!Object.values(detectedFields).includes(key) && value!==null && value!==undefined) {
-          lines.push("<b>"+key+":</b> "+value);
-        }
-      });
-
-      layer.bindPopup("<div style='font-size:11px;line-height:1.6'>"+lines.join("<br>")+"</div>");
-    }
-  });
-
-  if($("showEA").checked)eaLayer.addTo(map);
-
-  if($("showLabels").checked && selectedFeatures.length<500) {
-    labelLayer=L.layerGroup();
-    selectedFeatures.forEach(f=>{
-      try{
-        const center=turf.centerOfMass(f).geometry.coordinates;
-        const name=f.properties[detectedFields.ward]||
-          f.properties[detectedFields.district]||
-          f.properties[detectedFields.lga]||"EA";
-        L.marker([center[1],center[0]],{
-          interactive:false,
-          icon:L.divIcon({
-            className:"",
-            html:"<span style='font-size:9px;background:#fff9;padding:2px'>"+name+"</span>"
-          })
-        }).addTo(labelLayer);
-      }catch(e){}
-    });
-    labelLayer.addTo(map);
-  }
-}
-
-function zoomToSelection() {
-  if(!selectedFeatures.length)return;
-  try {
-    const layer=L.geoJSON(selectedFeatures);
-    const bounds=layer.getBounds();
-    if(bounds.isValid())map.fitBounds(bounds.pad(0.08),{maxZoom:14});
-  } catch(e) {
-    console.warn("Could not zoom to selected area",e);
-  }
-}
-
-/* =========================================================
-   RASTER LOADING
-========================================================= */
-
-function getRasterColor(values) {
-  const value=values && values[0];
-  if(value===null || value===undefined || !Number.isFinite(Number(value)))return null;
-  const id=Math.round(Number(value));
-  return CLASSES[id]?.color||null;
-}
-
-async function loadRaster(year) {
-  if(rasterLoading)return;
-  rasterLoading=true;
-  currentYear=Number(year);
-
-  $("yearTag").textContent="YEAR: "+currentYear;
-  $("kpiYear").textContent=currentYear;
-  setStatus("rasterStatus","Loading "+currentYear+" raster...","warning");
-  $("loadRasterBtn").disabled=true;
-
-  try {
-    if(typeof parseGeoraster!=="function") {
-      throw new Error("Raster parser is unavailable. Refresh the page or check the GeoRaster library connection.");
-    }
-
-    const url=RASTER_URL(currentYear);
-    const response=await fetch(url);
-
-    if(!response.ok) {
-      throw new Error("Raster file not found or inaccessible (HTTP "+response.status+").");
-    }
-
-    const arrayBuffer=await response.arrayBuffer();
-    const georaster=await parseGeoraster(arrayBuffer);
-
-    if(!georaster || !georaster.values) {
-      throw new Error("The raster could not be interpreted.");
-    }
-
-    if(rasterLayer)map.removeLayer(rasterLayer);
-
-    if(typeof GeoRasterLayer!=="function") {
-      throw new Error("GeoRasterLayer library is unavailable.");
-    }
-
-    currentRaster=georaster;
-
-    rasterLayer=new GeoRasterLayer({
-      georaster:georaster,
-      pane:"rasterPane",
-      opacity:currentOpacity,
-      resolution:256,
-      pixelValuesToColorFn:values=>getRasterColor(values)
-    });
-
-    if($("showRaster").checked)rasterLayer.addTo(map);
-
-    const bounds=rasterLayer.getBounds();
-    if(bounds && bounds.isValid()) {
-      if(!selectedLGA && !selectedDistrict && !selectedWard) {
-        map.fitBounds(bounds,{padding:[15,15]});
-      }
-    }
-
-    setStatus("rasterStatus",
-      "Loaded "+currentYear+" land-cover raster. Calculating selected-area class statistics...",
-      "success");
-
-    await calculateRasterStatistics();
-
-    setStatus("rasterStatus",
-      currentYear+" raster loaded. Class statistics updated for "+getSelectionName()+".",
-      "success");
-
-  } catch(error) {
-    console.error(error);
-    currentRaster=null;
-    classStats=[];
-    updateClassCharts();
-    setStatus("rasterStatus",error.message,"error");
-  } finally {
-    rasterLoading=false;
-    $("loadRasterBtn").disabled=false;
-  }
-}
-
-function setRasterOpacity(value) {
-  currentOpacity=Number(value)/100;
-  $("opacityValue").textContent=value+"%";
-  if(rasterLayer)rasterLayer.setOpacity(currentOpacity);
-}
-
-/* =========================================================
-   RASTER STATISTICS
-========================================================= */
-
-/*
-  This uses a regular sample of the raster grid.
-  Sample points outside the selected EA polygons are excluded.
-  The output is an estimate, not a full pixel-by-pixel count.
-*/
-
-function rasterPixelToWGS84(row,col,raster) {
-  const x=raster.xmin+(col+0.5)*raster.pixelWidth;
-  const y=raster.ymax+(row+0.5)*raster.pixelHeight;
-  const epsg=Number(raster.projection)||4326;
-
-  if(epsg===4326)return [x,y];
-
-  try {
-    const result=proj4("EPSG:"+epsg,"EPSG:4326",[x,y]);
-    return result;
-  } catch(error) {
-    if(epsg===54009) {
-      return proj4("EPSG:54009","EPSG:4326",[x,y]);
-    }
-    throw new Error("Unsupported raster CRS EPSG:"+epsg+". Define this projection before calculating area statistics.");
-  }
-}
-
-function getFeatureBBoxes(features) {
-  return features.map(f=>{
-    const b=turf.bbox(f);
-    return {feature:f,bbox:b};
-  });
-}
-
-function pointInsideSelected(lon,lat,bboxes) {
-  if(!selectedFeatures.length || selectedFeatures.length===allFeatures.length)return true;
-
-  for(const item of bboxes) {
-    const b=item.bbox;
-    if(lon<b[0] || lon>b[2] || lat<b[1] || lat>b[3])continue;
-    try {
-      if(turf.booleanPointInPolygon(turf.point([lon,lat]),item.feature))return true;
-    } catch(e){}
-  }
-  return false;
-}
-
-async function calculateRasterStatistics() {
-  if(!currentRaster)return;
-
-  await new Promise(resolve=>setTimeout(resolve,30));
-
-  const raster=currentRaster;
-  const values=raster.values?.[0];
-
-  if(!values || !values.length) {
-    throw new Error("No raster pixel values were found.");
-  }
-
-  const rows=values.length;
-  const cols=values[0].length;
-  const totalPixels=rows*cols;
-
-  // Limit sampling to approximately 25,000 grid positions.
-  const stride=Math.max(1,Math.ceil(Math.sqrt(totalPixels/25000)));
-  const bboxes=selectedFeatures.length===allFeatures.length
-    ?[]
-    :getFeatureBBoxes(selectedFeatures);
-
-  const counts={};
-  Object.keys(CLASSES).forEach(id=>counts[id]=0);
-
-  let sampled=0;
-  let valid=0;
-
-  for(let row=0;row<rows;row+=stride) {
-    for(let col=0;col<cols;col+=stride) {
-      const raw=values[row]?.[col];
-      if(raw===null || raw===undefined || !Number.isFinite(Number(raw)))continue;
-
-      const classId=Math.round(Number(raw));
-      if(!CLASSES[classId])continue;
-
-      sampled++;
-
-      if(bboxes.length) {
-        const coord=rasterPixelToWGS84(row,col,raster);
-        if(!pointInsideSelected(coord[0],coord[1],bboxes))continue;
-      }
-
-      counts[classId]++;
-      valid++;
-    }
-  }
-
-  classStats=Object.keys(CLASSES).map(id=>({
-    id:Number(id),
-    name:CLASSES[id].name,
-    color:CLASSES[id].color,
-    count:counts[id],
-    percentage:valid?counts[id]/valid*100:0
-  }));
-
-  classStats.totalSamples=valid;
-  classStats.sampleStride=stride;
-  classStats.rasterCells=totalPixels;
-
-  updateClassCharts();
-
-  $("classSummary").textContent=
-    numberFormat(valid)+" valid sampled pixels within the selected area. Sampling interval: "+stride+
-    " raster cell(s). This is a sample-based estimate.";
-
-  $("classTable").innerHTML=classStats.map(item=>
-    "<tr><td><span style='display:inline-block;width:9px;height:9px;border-radius:2px;background:"+item.color+";margin-right:5px'></span>"+
-    item.name+"</td><td>"+numberFormat(item.count)+"</td><td>"+item.percentage.toFixed(2)+"%</td></tr>"
-  ).join("")+
-  "<tr><th>Total</th><th>"+numberFormat(valid)+"</th><th>100%</th></tr>";
-}
-
-/* =========================================================
-   ANALYTICS
-========================================================= */
-
-function getChart(id,type,data,options={}) {
-  if(charts[id])charts[id].destroy();
-  const ctx=$(id).getContext("2d");
-  charts[id]=new Chart(ctx,{
-    type,
-    data,
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}},
-        tooltip:{enabled:true}
-      },
-      ...options
-    }
-  });
-  return charts[id];
-}
-
-function updateClassCharts() {
-  const labels=classStats.map(x=>x.name);
-  const values=classStats.map(x=>x.count);
-  const colors=classStats.map(x=>x.color);
-
-  getChart("classChart","bar",{
-    labels,
-    datasets:[{
-      label:"Sampled pixels",
-      data:values,
-      backgroundColor:colors,
-      borderRadius:4
-    }]
-  },{
-    indexAxis:"y",
-    scales:{
-      x:{beginAtZero:true,ticks:{font:{size:9}}},
-      y:{ticks:{font:{size:10}}}
-    }
-  });
-
-  getChart("compositionChart","doughnut",{
-    labels,
-    datasets:[{
-      data:classStats.map(x=>x.percentage),
-      backgroundColor:colors,
-      borderWidth:1
-    }]
-  },{
-    cutout:"55%",
-    plugins:{
-      legend:{position:"bottom",labels:{font:{size:9},boxWidth:10}},
-      tooltip:{callbacks:{label:ctx=>ctx.label+": "+Number(ctx.raw).toFixed(2)+"%"}}
-    }
-  });
-}
-
-function updateAttributeChart() {
-  const pop=sumField(selectedFeatures,detectedFields.population);
-  const hh=sumField(selectedFeatures,detectedFields.households);
-  const compounds=sumField(selectedFeatures,detectedFields.compounds);
-
-  const labels=[];
-  const values=[];
-
-  if(pop!==null){labels.push("Population");values.push(pop);}
-  if(hh!==null){labels.push("Households");values.push(hh);}
-  if(compounds!==null){labels.push("Compounds");values.push(compounds);}
-
-  getChart("attributeChart","bar",{
-    labels,
-    datasets:[{
-      label:"Selected-area totals",
-      data:values,
-      backgroundColor:["#174c91","#16834a","#c82032"],
-      borderRadius:4
-    }]
-  },{
-    plugins:{legend:{display:false}},
-    scales:{y:{beginAtZero:true,ticks:{font:{size:9}}},x:{ticks:{font:{size:10}}}}
-  });
-}
-
-function updateDistrictChart() {
-  const field=detectedFields.district;
-  if(!field) {
-    getChart("districtChart","bar",{labels:["District field not found"],datasets:[{data:[0]}]});
-    return;
-  }
-
-  const counts={};
+ if($("showLabels").checked&&selectedFeatures.length<500){
+  labelLayer=L.layerGroup();
   selectedFeatures.forEach(f=>{
-    const name=String(getValue(f,field)||"Unknown");
-    counts[name]=(counts[name]||0)+1;
+   try{
+    const p=turf.centerOfMass(f).geometry.coordinates;
+    const name=val(f,"ward")||val(f,"district")||val(f,"lga")||"EA";
+    L.marker([p[1],p[0]],{
+     interactive:false,
+     icon:L.divIcon({
+      className:"",
+      html:"<span style='background:#ffffffdd;padding:2px;font-size:9px'>"+name+"</span>"
+     })
+    }).addTo(labelLayer);
+   }catch(e){}
+  });
+  labelLayer.addTo(map);
+ }
+}
+
+/* ======================================================
+   RASTER DISPLAY
+====================================================== */
+
+function rasterColor(values){
+ const v=values?.[0];
+ if(v===null||v===undefined||!Number.isFinite(Number(v)))return null;
+ return CLASSES[Math.round(Number(v))]?.color||null;
+}
+
+async function loadRaster(year){
+ if(busy)return;
+ busy=true;
+ currentYear=Number(year);
+ $("loadRasterBtn").disabled=true;
+ $("kpiYear").textContent=currentYear;
+
+ status("rasterStatus","Loading "+year+" land-cover raster...","warning");
+
+ try{
+  if(typeof parseGeoraster!=="function"){
+   throw new Error("GeoRaster parser is unavailable. Check the CDN connection.");
+  }
+
+  const response=await fetch(rasterURL(year));
+  if(!response.ok)throw new Error("Raster unavailable: HTTP "+response.status);
+
+  const buffer=await response.arrayBuffer();
+  const geo=await parseGeoraster(buffer);
+
+  if(!geo||!geo.values)throw new Error("Raster data could not be interpreted.");
+  if(typeof GeoRasterLayer!=="function")throw new Error("GeoRasterLayer library unavailable.");
+
+  if(rasterLayer)map.removeLayer(rasterLayer);
+  raster=geo;
+
+  rasterLayer=new GeoRasterLayer({
+   georaster:geo,
+   pane:"rasterPane",
+   opacity:currentOpacity,
+   resolution:256,
+   pixelValuesToColorFn:rasterColor
   });
 
-  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,25);
+  if($("showRaster").checked)rasterLayer.addTo(map);
 
-  getChart("districtChart","bar",{
-    labels:entries.map(x=>x[0]),
-    datasets:[{
-      label:"Number of EAs",
-      data:entries.map(x=>x[1]),
-      backgroundColor:"#174c91",
-      borderRadius:3
-    }]
-  },{
-    indexAxis:"y",
-    plugins:{legend:{display:false}},
-    scales:{x:{beginAtZero:true,ticks:{font:{size:9}}},y:{ticks:{font:{size:9}}}}
+  status("rasterStatus",year+" raster loaded. Calculating selected-area statistics...","success");
+
+  await calculateRasterStats();
+
+  status("rasterStatus",year+" land-cover layer loaded. Outside-country display is masked.","success");
+
+ }catch(e){
+  console.error(e);
+  raster=null;
+  classStats=[];
+  updateClassCharts();
+  status("rasterStatus",e.message,"error");
+ }finally{
+  busy=false;
+  $("loadRasterBtn").disabled=false;
+  drawCountryMask();
+ }
+}
+
+/* ======================================================
+   SPATIAL RASTER SAMPLING
+====================================================== */
+
+function rasterPoint(row,col,g){
+ const x=g.xmin+(col+.5)*g.pixelWidth;
+ const y=g.ymax+(row+.5)*g.pixelHeight;
+ const epsg=Number(g.projection)||4326;
+
+ if(epsg===4326)return [x,y];
+
+ try{return proj4("EPSG:"+epsg,"EPSG:4326",[x,y]);}
+ catch(e){throw new Error("Unsupported raster projection EPSG:"+epsg);}
+}
+
+function pointInFeatures(lon,lat,features,bboxes){
+ const pt=turf.point([lon,lat]);
+ for(let i=0;i<features.length;i++){
+  const b=bboxes[i];
+  if(lon<b[0]||lon>b[2]||lat<b[1]||lat>b[3])continue;
+  try{if(turf.booleanPointInPolygon(pt,features[i]))return true;}
+  catch(e){}
+ }
+ return false;
+}
+
+async function calculateRasterStats(){
+ if(!raster)return;
+
+ const values=raster.values?.[0];
+ if(!values?.length)throw new Error("No raster values found.");
+
+ const rows=values.length,cols=values[0].length;
+ const total=rows*cols;
+ const stride=Math.max(1,Math.ceil(Math.sqrt(total/25000)));
+
+ const bboxes=selectedFeatures.map(f=>turf.bbox(f));
+ const counts={};
+ Object.keys(CLASSES).forEach(k=>counts[k]=0);
+
+ let valid=0;
+
+ for(let r=0;r<rows;r+=stride){
+  for(let c=0;c<cols;c+=stride){
+   const raw=values[r]?.[c];
+   if(raw===null||raw===undefined||!Number.isFinite(Number(raw)))continue;
+
+   const id=Math.round(Number(raw));
+   if(!CLASSES[id])continue;
+
+   const [lon,lat]=rasterPoint(r,c,raster);
+
+   if(!pointInFeatures(lon,lat,selectedFeatures,bboxes))continue;
+
+   counts[id]++;
+   valid++;
+  }
+ }
+
+ classStats=Object.keys(CLASSES).map(id=>({
+  id:Number(id),
+  name:CLASSES[id].name,
+  color:CLASSES[id].color,
+  count:counts[id],
+  percentage:valid?counts[id]/valid*100:0
+ }));
+
+ classStats.totalSamples=valid;
+ classStats.sampleStride=stride;
+ classStats.rasterCells=total;
+
+ updateClassCharts();
+
+ $("classSummary").textContent=
+  fmt(valid)+" valid sampled raster pixels inside "+areaName()+
+  ". Sampling interval: "+stride+" cell(s).";
+}
+
+/* ======================================================
+   CHARTS
+====================================================== */
+
+function makeChart(id,type,data,options={}){
+ if(charts[id])charts[id].destroy();
+ charts[id]=new Chart($(id),{
+  type,data,
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}},
+   ...options
+  }
+ });
+}
+
+function updateClassCharts(){
+ const labels=classStats.map(x=>x.name);
+ const counts=classStats.map(x=>x.count);
+ const colors=classStats.map(x=>x.color);
+
+ makeChart("classChart","bar",{
+  labels,
+  datasets:[{label:"Sampled pixels",data:counts,backgroundColor:colors,borderRadius:4}]
+ },{
+  indexAxis:"y",
+  scales:{x:{beginAtZero:true},y:{ticks:{font:{size:10}}}}
+ });
+
+ makeChart("compositionChart","doughnut",{
+  labels,
+  datasets:[{data:classStats.map(x=>x.percentage),backgroundColor:colors}]
+ },{
+  cutout:"55%",
+  plugins:{
+   legend:{position:"bottom"},
+   tooltip:{callbacks:{label:c=>c.label+": "+Number(c.raw).toFixed(2)+"%"}}
+  }
+ });
+
+ $("classTable").innerHTML=classStats.map(x=>
+  "<tr><td><span style='display:inline-block;width:9px;height:9px;background:"+x.color+";margin-right:5px'></span>"+x.name+
+  "</td><td>"+fmt(x.count)+"</td><td>"+x.percentage.toFixed(2)+"%</td></tr>"
+ ).join("")+
+ "<tr><th>Total</th><th>"+fmt(classStats.totalSamples||0)+"</th><th>100%</th></tr>";
+}
+
+/* ======================================================
+   EA STATISTICS AND CHARTS
+====================================================== */
+
+function updateAnalytics(){
+ const pop=sum(selectedFeatures,"population");
+ const hh=sum(selectedFeatures,"households");
+ const comp=sum(selectedFeatures,"compounds");
+ const area=sum(selectedFeatures,"area");
+
+ $("kpiEAs").textContent=fmt(selectedFeatures.length);
+ $("kpiPopulation").textContent=fmt(pop);
+ $("kpiHouseholds").textContent=fmt(hh);
+ $("kpiCompounds").textContent=fmt(comp);
+ $("kpiArea").textContent=fmt(area,2);
+ $("kpiYear").textContent=currentYear;
+
+ const labels=[],values=[];
+ if(pop!==null){labels.push("Population");values.push(pop);}
+ if(hh!==null){labels.push("Households");values.push(hh);}
+ if(comp!==null){labels.push("Compounds");values.push(comp);}
+
+ makeChart("attributeChart","bar",{
+  labels,
+  datasets:[{
+   label:"Selected-area totals",
+   data:values,
+   backgroundColor:["#174c91","#16834a","#c82032"],
+   borderRadius:4
+  }]
+ },{
+  plugins:{legend:{display:false}},
+  scales:{y:{beginAtZero:true}}
+ });
+
+ const districtField=fields.district;
+ const counts={};
+ if(districtField){
+  selectedFeatures.forEach(f=>{
+   const d=String(val(f,"district")||"Unknown");
+   counts[d]=(counts[d]||0)+1;
   });
+ }
+
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,30);
+
+ makeChart("districtChart","bar",{
+  labels:entries.map(x=>x[0]),
+  datasets:[{
+   label:"Number of EAs",
+   data:entries.map(x=>x[1]),
+   backgroundColor:"#174c91",
+   borderRadius:3
+  }]
+ },{
+  indexAxis:"y",
+  plugins:{legend:{display:false}},
+  scales:{x:{beginAtZero:true}}
+ });
+
+ const table=[
+  ["Population",pop],
+  ["Households",hh],
+  ["Compounds",comp],
+  ["Area",area]
+ ];
+
+ $("attributeTable").innerHTML=table.map(([name,v])=>
+  "<tr><td>"+name+"</td><td>"+(v===null?"Not available":fmt(v,2))+"</td></tr>"
+ ).join("");
 }
 
-function updateAttributeTable() {
-  const fields=[
-    ["Population",detectedFields.population],
-    ["Households",detectedFields.households],
-    ["Compounds",detectedFields.compounds],
-    ["Area",detectedFields.area]
-  ];
+/* ======================================================
+   EXPORTS
+====================================================== */
 
-  const rows=fields.map(([label,field])=>{
-    const value=sumField(selectedFeatures,field);
-    const display=value===null?"Not available":numberFormat(value,2);
-    return "<tr><td>"+label+"</td><td>"+display+"</td></tr>";
-  });
-
-  $("attributeTable").innerHTML=rows.join("");
+function download(content,name,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
 }
 
-function updateAnalytics() {
-  const pop=sumField(selectedFeatures,detectedFields.population);
-  const hh=sumField(selectedFeatures,detectedFields.households);
-  const compounds=sumField(selectedFeatures,detectedFields.compounds);
-  const area=sumField(selectedFeatures,detectedFields.area);
-
-  $("kpiEAs").textContent=numberFormat(selectedFeatures.length);
-  $("kpiPopulation").textContent=pop===null?"—":numberFormat(pop);
-  $("kpiHouseholds").textContent=hh===null?"—":numberFormat(hh);
-  $("kpiCompounds").textContent=compounds===null?"—":numberFormat(compounds);
-  $("kpiArea").textContent=area===null?"—":numberFormat(area,2);
-  $("kpiYear").textContent=currentYear;
-
-  updateAttributeChart();
-  updateDistrictChart();
-  updateAttributeTable();
+function exportGeoJSON(){
+ download(JSON.stringify({
+  type:"FeatureCollection",
+  name:"Gambia_Selected_EAs",
+  features:selectedFeatures
+ },null,2),"Gambia_Selected_Area_EAs.geojson","application/geo+json");
 }
 
-/* =========================================================
-   EXPORT FUNCTIONS
-========================================================= */
-
-function downloadFile(content,filename,mime) {
-  const blob=new Blob([content],{type:mime});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+function exportStatistics(){
+ const rows=[
+  ["Statistic","Value"],
+  ["Analysis area",areaName()],
+  ["Raster year",currentYear],
+  ["Selected EAs",selectedFeatures.length],
+  ["Population",sum(selectedFeatures,"population")??"Not available"],
+  ["Households",sum(selectedFeatures,"households")??"Not available"],
+  ["Compounds",sum(selectedFeatures,"compounds")??"Not available"],
+  ["Area",sum(selectedFeatures,"area")??"Not available"],
+  ["Raster sampled pixels",classStats.totalSamples||0],
+  ["Raster sampling interval",classStats.sampleStride||"Not available"]
+ ];
+ download(rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),
+ "Gambia_LandUse_Statistics.csv","text/csv");
 }
 
-function exportSelectedGeoJSON() {
-  const output={
-    type:"FeatureCollection",
-    name:"Selected_Gambia_EAs",
-    features:selectedFeatures
-  };
-  downloadFile(JSON.stringify(output,null,2),"Gambia_Selected_Area_EAs.geojson","application/geo+json");
+function exportClassCSV(){
+ const rows=[["Class ID","Land-cover class","Sampled pixels","Percentage"]];
+ classStats.forEach(x=>rows.push([x.id,x.name,x.count,x.percentage.toFixed(3)]));
+ download(rows.map(r=>r.join(",")).join("\n"),
+ "Gambia_LandUse_Class_Statistics_"+currentYear+".csv","text/csv");
 }
 
-function exportStatisticsCSV() {
-  const rows=[
-    ["Statistic","Value"],
-    ["Selected area",getSelectionName()],
-    ["Raster year",currentYear],
-    ["Enumeration areas",selectedFeatures.length],
-    ["Population",sumField(selectedFeatures,detectedFields.population)??"Not available"],
-    ["Households",sumField(selectedFeatures,detectedFields.households)??"Not available"],
-    ["Compounds",sumField(selectedFeatures,detectedFields.compounds)??"Not available"],
-    ["Area",sumField(selectedFeatures,detectedFields.area)??"Not available"],
-    ["Raster sampled pixels",classStats.totalSamples||0],
-    ["Sampling interval",classStats.sampleStride||"Not available"]
-  ];
-
-  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
-  downloadFile(csv,"Gambia_LandUse_Selected_Area_Statistics.csv","text/csv");
-}
-
-function exportClassCSV() {
-  const rows=[["Class ID","Land-cover class","Sampled pixels","Percentage"]];
-  classStats.forEach(x=>rows.push([x.id,x.name,x.count,x.percentage.toFixed(3)]));
-  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
-  downloadFile(csv,"Gambia_LandUse_Class_Statistics_"+currentYear+".csv","text/csv");
-}
-
-/* =========================================================
-   EVENT LISTENERS
-========================================================= */
+/* ======================================================
+   EVENTS
+====================================================== */
 
 $("applyBtn").addEventListener("click",applySelection);
 $("resetBtn").addEventListener("click",resetSelection);
-$("fitBtn").addEventListener("click",zoomToSelection);
+
+$("fitBtn").addEventListener("click",()=>{
+ if(countryBounds)map.fitBounds(countryBounds,{padding:[12,12]});
+});
 
 $("loadRasterBtn").addEventListener("click",()=>{
-  loadRaster(Number($("yearSelect").value));
+ loadRaster(Number($("yearSelect").value));
 });
 
-$("yearSelect").addEventListener("change",()=>{
-  $("yearTag").textContent="YEAR: "+$("yearSelect").value;
+$("opacitySlider").addEventListener("input",e=>{
+ currentOpacity=Number(e.target.value)/100;
+ $("opacityValue").textContent=e.target.value+"%";
+ if(rasterLayer)rasterLayer.setOpacity(currentOpacity);
 });
-
-$("opacitySlider").addEventListener("input",e=>setRasterOpacity(e.target.value));
 
 $("showEA").addEventListener("change",()=>{
-  if(!eaLayer)return;
-  if($("showEA").checked)eaLayer.addTo(map);
-  else map.removeLayer(eaLayer);
+ if(!eaLayer)return;
+ if($("showEA").checked)eaLayer.addTo(map);
+ else map.removeLayer(eaLayer);
 });
 
 $("showRaster").addEventListener("change",()=>{
-  if(!rasterLayer)return;
-  if($("showRaster").checked)rasterLayer.addTo(map);
-  else map.removeLayer(rasterLayer);
+ if(!rasterLayer)return;
+ if($("showRaster").checked)rasterLayer.addTo(map);
+ else map.removeLayer(rasterLayer);
 });
 
-$("showLabels").addEventListener("change",drawSelectedFeatures);
+$("showLabels").addEventListener("change",drawEA);
 
-$("showMask").addEventListener("change",redrawMask);
-
-$("exportGeoJSON").addEventListener("click",exportSelectedGeoJSON);
-$("exportCSV").addEventListener("click",exportStatisticsCSV);
+$("exportGeoJSON").addEventListener("click",exportGeoJSON);
+$("exportCSV").addEventListener("click",exportStatistics);
 $("exportClassCSV").addEventListener("click",exportClassCSV);
 
-window.addEventListener("resize",resizeMask);
+/* ======================================================
+   START
+====================================================== */
 
-/* =========================================================
-   START APPLICATION
-========================================================= */
+async function start(){
+ try{
+  status("dataStatus","Loading national EA boundaries...","warning");
 
-async function startApplication() {
-  try {
-    setStatus("dataStatus","Connecting to GitHub GeoJSON source...","warning");
-    await fetchGeoJSON();
+  await loadGeoJSON();
+  detectFields();
 
-    initialiseSelectors();
-    selectedFeatures=[...allFeatures];
+  initSelectors();
+  establishCountryExtent();
 
-    drawSelectedFeatures();
-    updateAnalytics();
-    zoomToSelection();
-    redrawMask();
+  drawEA();
+  updateAnalytics();
+  drawCountryMask();
 
-    setStatus("selectionStatus",
-      "National dataset loaded: "+numberFormat(allFeatures.length)+" EA features.",
-      "success");
+  status("dataStatus",
+   fmt(allFeatures.length)+" EA features loaded. National map boundary established.",
+   "success");
 
-    $("mapStatus").textContent="GeoJSON loaded • "+numberFormat(allFeatures.length)+" EAs";
+  status("selectionStatus",
+   "The Gambia national extent loaded. Select an administrative area to filter the statistics.",
+   "success");
 
-    // Load the latest available raster after the boundaries have loaded.
-    await loadRaster(2025);
+  await loadRaster(2025);
 
-  } catch(error) {
-    console.error("Application startup failed:",error);
-    setStatus("dataStatus",error.message,"error");
-    setStatus("selectionStatus","Geographic data could not be loaded. Check the GitHub GeoJSON URL and file access.","error");
-    $("mapStatus").textContent="GeoJSON loading failed";
-  }
+  // Keep the national extent after raster loading.
+  if(countryBounds)map.fitBounds(countryBounds,{padding:[12,12]});
+  drawCountryMask();
+
+ }catch(e){
+  console.error(e);
+  status("dataStatus",e.message,"error");
+  status("selectionStatus","Unable to initialise the national map. Check the GeoJSON source and CRS.","error");
+  $("mapStatus").textContent="National boundary loading failed";
+ }
 }
 
-startApplication();
+start();
 </script>
 </body>
 </html>
