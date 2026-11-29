@@ -1,0 +1,7 @@
+system:index,area_km2,class_id,class_name,year,.geo
+0,420.76243596575097,0,Water,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
+1,610.3959034361824,1,Built-up,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
+2,6093.24025429336,2,Vegetation,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
+3,2217.9003146724754,3,Cropland,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
+4,237.06233517124303,4,Bare land,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
+5,1015.2320120833774,5,Wetlands,2013,"{""type"":""MultiPoint"",""coordinates"":[]}"
