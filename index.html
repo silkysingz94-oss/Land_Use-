@@ -1,56 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gambia Land Use and Land Cover Intelligence</title>
+<title>Gambia Land Use Intelligence</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf2f7;color:#243447;font-family:Arial,sans-serif}
-header{padding:17px;background:linear-gradient(100deg,#c62828 0 32%,#fff 32% 35%,#1557a0 35% 65%,#fff 65% 68%,#168447 68%)}
-.head{background:#10243a;color:white;padding:17px;border-radius:7px}
-.head h1{font-size:21px;margin:0 0 7px}
+header{padding:15px;background:linear-gradient(100deg,#c62828 0 32%,white 32% 35%,#1557a0 35% 65%,white 65% 68%,#168447 68%)}
+.head{background:#10243a;color:white;padding:16px;border-radius:7px}
+h1{font-size:20px;margin:0 0 7px}
 .head p{font-size:12px;margin:0;color:#dce7f4}
-#headerStatus{font-size:11px;margin-top:10px}
-.app{display:grid;grid-template-columns:275px minmax(300px,1fr) 310px;gap:10px;padding:10px;height:calc(100vh - 120px);min-height:600px}
+#headerStatus{font-size:11px;margin-top:9px}
+.app{display:grid;grid-template-columns:270px minmax(300px,1fr) 310px;gap:10px;padding:10px;height:calc(100vh - 115px);min-height:620px}
 .panel{background:white;border:1px solid #dbe3eb;border-radius:8px;padding:13px;overflow:auto;min-height:0}
-.panel h2{font-size:14px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid #e7edf3}
+.panel h2{font-size:14px;margin:0 0 13px;padding-bottom:9px;border-bottom:2px solid #e7edf3}
 .section{margin-bottom:17px}
 .section-title{font-size:11px;font-weight:bold;color:#65788b;text-transform:uppercase;margin-bottom:8px}
 label{display:block;font-size:12px;font-weight:bold;margin:9px 0 5px}
-select,button,input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px}
+select,button{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px}
 button{background:#1557a0;color:white;border:0;cursor:pointer;margin-top:7px;font-weight:bold}
 button.green{background:#168447}
 button.gray{background:#526579}
 button:disabled{opacity:.5;cursor:wait}
-#map{width:100%;height:100%;min-height:450px;border-radius:7px;background:#dce8ef}
+input[type=checkbox]{width:auto;margin-right:6px}
+input[type=range]{width:100%}
 .map-panel{position:relative;min-width:0}
+#map{height:100%;width:100%;min-height:450px;border-radius:7px;background:#dce8ef}
 .map-tools{position:absolute;z-index:500;top:10px;left:55px;display:flex;gap:5px}
 .map-tools button{width:auto;margin:0;padding:8px 10px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kpi{background:#f1f5f9;padding:11px;border-radius:6px}
 .kpi span{font-size:10px;color:#64748b;display:block;margin-bottom:5px}
-.kpi strong{font-size:19px}
-.chartbox{height:215px;margin:14px 0}
+.kpi strong{font-size:18px}
+.chartbox{height:205px;margin:12px 0}
 .legend-item{display:flex;align-items:center;gap:8px;font-size:11px;margin:7px 0}
 .swatch{width:13px;height:13px;border-radius:2px}
-.note{font-size:11px;line-height:1.6;color:#526579}
+.note{font-size:11px;line-height:1.65;color:#526579}
 #status{background:#f1f5f9;padding:9px;font-size:11px;line-height:1.5;border-radius:5px;overflow-wrap:anywhere}
 #log{font-size:10px;white-space:pre-wrap;max-height:130px;overflow:auto;color:#526579}
+.help{font-size:10px;color:#64748b;line-height:1.5;margin-top:5px}
+.warning{background:#fff7ed;border-left:3px solid #ea580c;padding:9px;margin-top:10px;font-size:11px;line-height:1.5}
 footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
 @media(max-width:1000px){
 .app{grid-template-columns:240px 1fr;height:auto}
 .panel.right{grid-column:1/-1}
-.map-panel{height:600px}
+.map-panel{height:580px}
 }
 @media(max-width:650px){
 .app{display:flex;flex-direction:column}
@@ -60,11 +62,10 @@ footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
 </head>
 
 <body>
-
 <header>
  <div class="head">
-  <h1>GAMBIA LAND USE AND LAND COVER IN THE GAMMBIA(2000-2026)</h1>
-  <p>National Land Use Mapping • Historical Analysis • Administrative Selection • Spatial Statistics</p>
+  <h1>GAMBIA LAND USE AND LAND COVER OF THE GAMBIA (2000-2025)</h1>
+  <p>National Mapping • Historical Land Use • Administrative Analysis • Spatial Statistics</p>
   <div id="headerStatus">Initializing application...</div>
  </div>
 </header>
@@ -93,37 +94,38 @@ footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
  <div class="section-title">Land use raster</div>
  <label>Mapping year</label>
  <select id="year">
-  <option>2000</option>
-  <option>2003</option>
-  <option>2005</option>
-  <option>2010</option>
-  <option>2013</option>
-  <option>2015</option>
-  <option>2016</option>
-  <option>2020</option>
-  <option>2023</option>
-  <option>2024</option>
-  <option selected>2025</option>
+  <option>2000</option><option>2003</option><option>2005</option>
+  <option>2010</option><option>2013</option><option>2015</option>
+  <option>2016</option><option>2020</option><option>2023</option>
+  <option>2024</option><option selected>2025</option>
  </select>
-
- <label>Raster opacity</label>
- <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.85">
 
  <label>Display resolution</label>
  <select id="resolution">
-  <option value="600">Fast</option>
-  <option value="1000" selected>Balanced</option>
-  <option value="1400">High</option>
+  <option value="500">Fast</option>
+  <option value="800">Balanced</option>
+  <option value="1200" selected>High</option>
  </select>
+
+ <label>Raster opacity</label>
+ <input id="opacity" type="range" min=".1" max="1" step=".05" value=".85">
+
+ <label>
+  <input type="checkbox" id="banjulCorrection">
+  Banjul urban-context correction
+ </label>
+ <div class="help">
+  When enabled, bare-land pixels in a Banjul selection are changed to built-up only if at least five of their eight neighbouring pixels are already built-up. This is a local smoothing rule, not a substitute for field validation.
+ </div>
 
  <button class="green" id="loadRaster">Load land use map</button>
 </div>
 
 <div class="section">
  <div class="section-title">Map layers</div>
- <label><input type="checkbox" id="showEA" checked style="width:auto"> EA boundaries</label>
- <label><input type="checkbox" id="showBoundary" checked style="width:auto"> Selected boundary</label>
- <label><input type="checkbox" id="showRaster" checked style="width:auto"> Land use raster</label>
+ <label><input type="checkbox" id="showEA" checked> EA boundaries</label>
+ <label><input type="checkbox" id="showBoundary" checked> Selected boundary</label>
+ <label><input type="checkbox" id="showRaster" checked> Land use raster</label>
 </div>
 
 <div class="section">
@@ -132,8 +134,8 @@ footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
 </div>
 
 <div class="section">
- <div class="section-title">Status</div>
- <div id="status">Waiting for data...</div>
+ <div class="section-title">Processing status</div>
+ <div id="status">Waiting for boundary data...</div>
  <pre id="log"></pre>
 </div>
 </aside>
@@ -153,11 +155,13 @@ footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
  <div class="kpi"><span>Selected EAs</span><strong id="kpiEAs">—</strong></div>
  <div class="kpi"><span>Valid pixels</span><strong id="kpiPixels">—</strong></div>
  <div class="kpi"><span>Mapping year</span><strong id="kpiYear">2025</strong></div>
- <div class="kpi"><span>Classes</span><strong>6</strong></div>
+ <div class="kpi"><span>Land-use classes</span><strong>6</strong></div>
 </div>
 
+<div id="waterWarning" class="warning" style="display:none"></div>
+
 <div class="section" style="margin-top:18px">
- <div class="section-title">Land use classification</div>
+ <div class="section-title">Classification legend</div>
  <div id="legend"></div>
 </div>
 
@@ -167,36 +171,43 @@ footer{text-align:center;padding:8px;font-size:10px;color:#64748b}
 </div>
 
 <div class="section">
- <div class="section-title">Pixel counts</div>
+ <div class="section-title">Pixel distribution</div>
  <div class="chartbox"><canvas id="barChart"></canvas></div>
 </div>
 
 <div class="section">
- <div class="section-title">Area statistics</div>
+ <div class="section-title">Selected-area statistics</div>
  <div id="stats" class="note">Load a raster to calculate statistics.</div>
+</div>
+
+<div class="warning">
+ <b>Interpretation note:</b> Water and bare-land classifications are retained. Unusual class proportions are flagged rather than silently removed. A definitive correction requires reference imagery or independently validated training data.
 </div>
 </aside>
 </div>
 
 <footer>
-Produced by Ansu Singhateh | GIS Analyst | GIS-Cartography Unit | Gambia Bureau of Statistics
+Produced by Ansu Singhateh |
+GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics
 <br>SILKYSINGZ GEOAI • Research and educational use
 </footer>
 
 <script>
 "use strict";
 
-/* =====================================================
-   DATA SOURCES
-===================================================== */
+/* =========================================================
+   DATA AND CLASSIFICATION
+========================================================= */
 
 const BASE="https://raw.githubusercontent.com/silkysingz94-oss/Land_Use-/main/";
 const GEOJSON_URL=BASE+"Census_EAs_Geo.json";
 
 const YEARS=[2000,2003,2005,2010,2013,2015,2016,2020,2023,2024,2025];
-
 const RASTER_URLS={};
-YEARS.forEach(y=>RASTER_URLS[y]=BASE+"Gambia_LULC_"+y+".tif");
+
+YEARS.forEach(y=>{
+ RASTER_URLS[y]=BASE+"Gambia_LULC_"+y+".tif";
+});
 
 const CLASSES={
  0:{name:"Water",color:"#2878bd"},
@@ -221,25 +232,25 @@ let rasterLayer=null;
 let rasterStats=null;
 let chart1=null;
 let chart2=null;
-let currentBounds=null;
+let currentLoadId=0;
 
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toLocaleString("en-US");
 
-function status(s,error=false){
- $("status").textContent=s;
- $("headerStatus").textContent=s;
+function status(message,error=false){
+ $("status").textContent=message;
+ $("headerStatus").textContent=message;
  $("headerStatus").style.color=error?"#ff8a80":"#a5e6bb";
 }
 
-function log(s){
- $("log").textContent+=s+"\n";
+function log(message){
+ $("log").textContent+=message+"\n";
  $("log").scrollTop=$("log").scrollHeight;
 }
 
-/* =====================================================
-   MAP AND BASEMAPS
-===================================================== */
+/* =========================================================
+   MAP
+========================================================= */
 
 const map=L.map("map",{preferCanvas:true}).setView([13.45,-15.45],8);
 
@@ -272,9 +283,9 @@ L.control.layers(baseLayers).addTo(map);
 const nationalBounds=L.latLngBounds([[13.0,-17.0],[13.9,-13.7]]);
 map.fitBounds(nationalBounds);
 
-/* =====================================================
-   GEOJSON CRS DETECTION AND CONVERSION
-===================================================== */
+/* =========================================================
+   GEOJSON CRS CONVERSION
+========================================================= */
 
 function findCoordinate(coords){
  if(!Array.isArray(coords))return null;
@@ -298,8 +309,7 @@ function detectGeoJSONCRS(json){
 
  if(!sample)throw Error("No coordinates found in GeoJSON.");
 
- const x=Math.abs(sample[0]);
- const y=Math.abs(sample[1]);
+ const x=Math.abs(sample[0]),y=Math.abs(sample[1]);
 
  if(x<=180&&y<=90)return "EPSG:4326";
  if(x>100000&&x<1000000&&y>1000000&&y<2000000)return "EPSG:32628";
@@ -319,7 +329,7 @@ function convertCoords(coords,crs){
 
 function normaliseGeoJSON(json){
  const crs=detectGeoJSONCRS(json);
- log("GeoJSON CRS: "+crs);
+ log("Boundary CRS: "+crs);
 
  if(crs!=="EPSG:4326"){
   json.features.forEach(f=>{
@@ -329,9 +339,9 @@ function normaliseGeoJSON(json){
  return json;
 }
 
-/* =====================================================
-   ADMINISTRATIVE FIELDS
-===================================================== */
+/* =========================================================
+   ADMINISTRATION
+========================================================= */
 
 function field(f,names){
  const p=f.properties||{};
@@ -362,8 +372,11 @@ function fillSelect(id,values,label){
 
  values.forEach(v=>{
   const o=document.createElement("option");
-  o.value=v;o.textContent=v;s.appendChild(o);
+  o.value=v;
+  o.textContent=v;
+  s.appendChild(o);
  });
+
  if(values.includes(old))s.value=old;
 }
 
@@ -377,19 +390,21 @@ function updateDistricts(){
 function updateWards(){
  const lga=$("lga").value;
  const district=$("district").value;
+
  const fs=allFeatures.filter(f=>
   (!lga||lgaOf(f)===lga)&&
   (!district||districtOf(f)===district)
  );
+
  fillSelect("ward",unique(fs,wardOf),"All wards");
 }
 
-/* =====================================================
-   LOAD BOUNDARIES
-===================================================== */
+/* =========================================================
+   BOUNDARIES AND SELECTION
+========================================================= */
 
 async function loadBoundaries(){
- status("Loading boundary GeoJSON...");
+ status("Loading EA boundary data...");
  $("log").textContent="";
 
  try{
@@ -407,15 +422,16 @@ async function loadBoundaries(){
   updateDistricts();
 
   if(eaLayer)map.removeLayer(eaLayer);
+
   eaLayer=L.geoJSON(allFeatures,{
-   style:{color:"#fff",weight:.45,fillOpacity:0},
+   style:{color:"#ffffff",weight:.4,fillOpacity:0},
    interactive:false
   });
 
   if($("showEA").checked)eaLayer.addTo(map);
 
-  applySelection();
-  status("Boundary data loaded successfully.");
+  applySelection(false);
+  status("Boundary data loaded.");
 
  }catch(e){
   console.error(e);
@@ -423,10 +439,6 @@ async function loadBoundaries(){
   status("Boundary loading failed: "+e.message,true);
  }
 }
-
-/* =====================================================
-   SELECTION
-===================================================== */
 
 function getSelected(){
  const lga=$("lga").value;
@@ -440,7 +452,7 @@ function getSelected(){
  );
 }
 
-function applySelection(){
+function applySelection(zoom=true){
  selectedFeatures=getSelected();
 
  if(boundaryLayer)map.removeLayer(boundaryLayer);
@@ -456,22 +468,25 @@ function applySelection(){
   });
 
   if($("showBoundary").checked)boundaryLayer.addTo(map);
-  if(boundaryLayer.getBounds().isValid()){
+
+  if(zoom&&boundaryLayer.getBounds().isValid()){
    map.fitBounds(boundaryLayer.getBounds().pad(.06));
   }
  }
 
  $("kpiEAs").textContent=fmt(selectedFeatures.length);
 
- // Rebuild the raster for the new selection so the clip is updated.
+ currentLoadId++;
+
  if(rasterLayer){
   map.removeLayer(rasterLayer);
   rasterLayer=null;
-  currentBounds=null;
-  rasterStats=null;
-  $("stats").textContent="Reload the raster to calculate statistics for the new selection.";
-  $("kpiPixels").textContent="—";
  }
+
+ rasterStats=null;
+ $("kpiPixels").textContent="—";
+ $("stats").textContent="Load the raster for the selected area.";
+ $("waterWarning").style.display="none";
 }
 
 $("lga").addEventListener("change",()=>{
@@ -484,25 +499,27 @@ $("district").addEventListener("change",()=>{
  applySelection();
 });
 
-$("ward").addEventListener("change",applySelection);
-$("applyArea").addEventListener("click",applySelection);
+$("ward").addEventListener("change",()=>applySelection());
+$("applyArea").addEventListener("click",()=>applySelection());
 
 $("resetArea").addEventListener("click",()=>{
  $("lga").value="";
  updateDistricts();
- applySelection();
+ applySelection(false);
  map.fitBounds(nationalBounds);
 });
 
 $("zoomGambia").addEventListener("click",()=>map.fitBounds(nationalBounds));
+
 $("zoomSelected").addEventListener("click",()=>{
- if(boundaryLayer&&boundaryLayer.getBounds().isValid())
+ if(boundaryLayer&&boundaryLayer.getBounds().isValid()){
   map.fitBounds(boundaryLayer.getBounds().pad(.06));
+ }
 });
 
-/* =====================================================
+/* =========================================================
    TIFF CRS AND METADATA
-===================================================== */
+========================================================= */
 
 function rasterCRS(image){
  const keys=image.getGeoKeys?image.getGeoKeys():{};
@@ -512,14 +529,7 @@ function rasterCRS(image){
  if(code===3857)return "EPSG:3857";
  if(code===4326)return "EPSG:4326";
 
- const text=JSON.stringify(keys);
- if(text.includes("32628"))return "EPSG:32628";
- if(text.includes("3857"))return "EPSG:3857";
- if(text.includes("4326"))return "EPSG:4326";
-
- // Fallback for the repository's expected Gambia UTM raster.
- log("TIFF EPSG code not found; assuming EPSG:32628.");
- return "EPSG:32628";
+ throw Error("The TIFF does not expose a supported EPSG code. Its CRS must be defined correctly before rendering.");
 }
 
 function rasterMetadata(image,crs){
@@ -549,6 +559,7 @@ function fromWGS(lon,lat,crs){
 
 function geographicBounds(meta){
  const b=meta.bbox;
+
  const pts=[
   toWGS(b[0],b[1],meta.crs),
   toWGS(b[0],b[3],meta.crs),
@@ -564,9 +575,9 @@ function geographicBounds(meta){
  };
 }
 
-/* =====================================================
-   SELECTED POLYGON MASK
-===================================================== */
+/* =========================================================
+   POLYGON MASK
+========================================================= */
 
 function ringPath(ctx,ring,bounds,w,h){
  if(!ring||ring.length<3)return;
@@ -588,19 +599,68 @@ function geometryPath(ctx,g,bounds,w,h){
  if(g.type==="Polygon"){
   g.coordinates.forEach(r=>ringPath(ctx,r,bounds,w,h));
  }else if(g.type==="MultiPolygon"){
-  g.coordinates.forEach(poly=>
-   poly.forEach(r=>ringPath(ctx,r,bounds,w,h))
-  );
+  g.coordinates.forEach(poly=>poly.forEach(r=>ringPath(ctx,r,bounds,w,h)));
  }else if(g.type==="GeometryCollection"){
   g.geometries.forEach(x=>geometryPath(ctx,x,bounds,w,h));
  }
 }
 
-/* =====================================================
-   RASTER RENDERING — FIXED
-===================================================== */
+function makeMask(features,bounds,w,h){
+ const c=document.createElement("canvas");
+ c.width=w;c.height=h;
+ const ctx=c.getContext("2d",{willReadFrequently:true});
 
-async function renderRaster(image,meta,values,noData,features){
+ ctx.fillStyle="#ffffff";
+ ctx.beginPath();
+
+ features.forEach(f=>{
+  if(f.geometry)geometryPath(ctx,f.geometry,bounds,w,h);
+ });
+
+ ctx.fill("evenodd");
+
+ return {canvas:c,data:ctx.getImageData(0,0,w,h).data};
+}
+
+/* =========================================================
+   Banjul CONTEXT CORRECTION
+========================================================= */
+
+function isBanjulSelection(){
+ return selectedFeatures.length>0&&selectedFeatures.every(f=>
+  lgaOf(f).toLowerCase().includes("banjul")
+ );
+}
+
+function correctedClass(values,row,col,width,height,enabled){
+ const index=row*width+col;
+ const value=Math.round(Number(values[index]));
+
+ if(!enabled||value!==4)return value;
+
+ let builtNeighbours=0;
+
+ for(let dy=-1;dy<=1;dy++){
+  for(let dx=-1;dx<=1;dx++){
+   if(dx===0&&dy===0)continue;
+
+   const x=col+dx,y=row+dy;
+   if(x<0||y<0||x>=width||y>=height)continue;
+
+   if(Math.round(Number(values[y*width+x]))===1){
+    builtNeighbours++;
+   }
+  }
+ }
+
+ return builtNeighbours>=5?1:value;
+}
+
+/* =========================================================
+   RASTER RENDER AND SELECTED-AREA STATISTICS
+========================================================= */
+
+async function renderRaster(image,meta,values,noData,features,loadId){
 
  const bounds=geographicBounds(meta);
  const w=Number($("resolution").value);
@@ -608,17 +668,15 @@ async function renderRaster(image,meta,values,noData,features){
   (bounds.north-bounds.south)/(bounds.east-bounds.west)
  ));
 
- if(![bounds.west,bounds.east,bounds.south,bounds.north].every(Number.isFinite)){
-  throw Error("Invalid raster geographic bounds.");
- }
-
  const canvas=document.createElement("canvas");
- canvas.width=w;
- canvas.height=h;
+ canvas.width=w;canvas.height=h;
 
  const ctx=canvas.getContext("2d",{willReadFrequently:true});
  const imageData=ctx.createImageData(w,h);
  const pixels=imageData.data;
+
+ const mask=makeMask(features,bounds,w,h);
+ const maskData=mask.data;
 
  const counts={};
  Object.keys(CLASSES).forEach(k=>counts[k]=0);
@@ -628,41 +686,77 @@ async function renderRaster(image,meta,values,noData,features){
  const rx=meta.resolution[0];
  const ry=meta.resolution[1];
 
- if(rx===0||ry===0)throw Error("Invalid TIFF pixel resolution.");
+ if(!rx||!ry)throw Error("Invalid TIFF pixel resolution.");
+
+ const applyBanjul=$("banjulCorrection").checked&&isBanjulSelection();
 
  let valid=0;
+ let outside=0;
+ let nodataCount=0;
+ let invalidCount=0;
+ let correctedCount=0;
 
  for(let py=0;py<h;py++){
+
+  if(loadId!==currentLoadId)throw Error("Processing cancelled because the selection changed.");
 
   const lat=bounds.north-(py+.5)/h*(bounds.north-bounds.south);
 
   for(let px=0;px<w;px++){
+
+   const pi=(py*w+px)*4;
+
+   // The polygon mask is checked BEFORE counting any pixel.
+   if(maskData[pi+3]===0){
+    outside++;
+    continue;
+   }
 
    const lon=bounds.west+(px+.5)/w*(bounds.east-bounds.west);
    let native;
 
    try{
     native=fromWGS(lon,lat,meta.crs);
-   }catch(e){continue;}
+   }catch(e){
+    invalidCount++;
+    continue;
+   }
 
-   // Use signed GeoTIFF pixel resolution.
+   // GeoTIFF origin is the upper-left pixel corner.
+   // Resolution retains its sign, including negative Y resolution.
    const col=Math.floor((native[0]-ox)/rx);
    const row=Math.floor((native[1]-oy)/ry);
 
-   if(col<0||row<0||col>=meta.width||row>=meta.height)continue;
+   if(col<0||row<0||col>=meta.width||row>=meta.height){
+    outside++;
+    continue;
+   }
 
-   const index=row*meta.width+col;
-   const value=Number(values[index]);
+   const raw=Number(values[row*meta.width+col]);
 
-   if(!Number.isFinite(value))continue;
-   if(noData!==null&&noData!==undefined&&value===Number(noData))continue;
+   if(!Number.isFinite(raw)||(noData!==null&&noData!==undefined&&raw===Number(noData))){
+    nodataCount++;
+    continue;
+   }
 
-   const classId=Math.round(value);
+   let classId=Math.round(raw);
+
+   if(!CLASSES[classId]){
+    invalidCount++;
+    continue;
+   }
+
+   if(applyBanjul&&classId===4){
+    const corrected=correctedClass(values,row,col,meta.width,meta.height,true);
+
+    if(corrected!==classId){
+     classId=corrected;
+     correctedCount++;
+    }
+   }
+
    const cls=CLASSES[classId];
-   if(!cls)continue;
-
    const rgb=cls.color.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16));
-   const pi=(py*w+px)*4;
 
    pixels[pi]=rgb[0];
    pixels[pi+1]=rgb[1];
@@ -673,63 +767,33 @@ async function renderRaster(image,meta,values,noData,features){
    valid++;
   }
 
-  if(py%80===0)await new Promise(resolve=>setTimeout(resolve,0));
+  if(py%60===0)await new Promise(resolve=>setTimeout(resolve,0));
  }
 
- /*
-   CRITICAL FIX:
-   The ImageData must be painted onto the source canvas BEFORE
-   the clipping canvas draws it.
- */
  ctx.putImageData(imageData,0,0);
 
- log("Raster pixels painted to source canvas: "+fmt(valid));
-
  if(valid===0){
-  throw Error("No valid classified pixels were found. Check raster class values and TIFF georeferencing.");
+  throw Error("No valid raster pixels were found inside the selected polygon. Check the TIFF CRS and polygon CRS.");
  }
 
- /*
-   Create a polygon mask using the selected EA geometries.
-   The mask is drawn in the same geographic coordinate space
-   as the source raster canvas.
- */
- const mask=document.createElement("canvas");
- mask.width=w;
- mask.height=h;
-
- const mctx=mask.getContext("2d");
-
- mctx.save();
- mctx.beginPath();
-
- features.forEach(f=>{
-  if(f.geometry)geometryPath(mctx,f.geometry,bounds,w,h);
- });
-
- mctx.clip("evenodd");
-
- // This now copies the actual raster image, not a blank canvas.
- mctx.drawImage(canvas,0,0,w,h);
- mctx.restore();
-
- /*
-   Leaflet overlay is created from the clipped canvas.
-   Everything outside the selected boundary stays transparent.
- */
  return {
-  canvas:mask,
+  canvas,
   bounds,
   counts,
   validPixels:valid,
+  outsidePixels:outside,
+  noDataPixels:nodataCount,
+  invalidPixels:invalidCount,
+  correctedPixels:correctedCount,
   width:w,
-  height:h
+  height:h,
+  banjulCorrection:applyBanjul
  };
 }
 
-/* =====================================================
-   LOAD SELECTED TIFF
-===================================================== */
+/* =========================================================
+   RASTER LOADING
+========================================================= */
 
 async function loadRaster(){
 
@@ -739,20 +803,25 @@ async function loadRaster(){
  }
 
  if(!selectedFeatures.length){
-  status("No selected polygons found.",true);
+  status("No selected area found.",true);
   return;
  }
 
  const year=$("year").value;
  const url=RASTER_URLS[year];
+ const loadId=++currentLoadId;
 
  $("loadRaster").disabled=true;
  $("log").textContent="";
- status("Downloading "+year+" land use raster...");
 
  try{
+  if(rasterLayer){
+   map.removeLayer(rasterLayer);
+   rasterLayer=null;
+  }
 
-  log("TIFF URL: "+url);
+  status("Downloading "+year+" raster...");
+  log("Source: "+url);
 
   const tiff=await GeoTIFF.fromUrl(url);
   const image=await tiff.getImage();
@@ -761,12 +830,12 @@ async function loadRaster(){
   const meta=rasterMetadata(image,crs);
 
   log("TIFF CRS: "+crs);
-  log("Raster dimensions: "+meta.width+" x "+meta.height);
-  log("Raster origin: "+meta.origin.join(", "));
-  log("Raster resolution: "+meta.resolution.join(", "));
-  log("Raster bounding box: "+meta.bbox.join(", "));
+  log("Dimensions: "+meta.width+" × "+meta.height);
+  log("Origin: "+meta.origin.join(", "));
+  log("Resolution: "+meta.resolution.join(", "));
+  log("Bounds: "+meta.bbox.join(", "));
 
-  status("Reading TIFF pixel values...");
+  status("Reading raster pixels...");
 
   const values=await image.readRasters({
    samples:[0],
@@ -775,15 +844,15 @@ async function loadRaster(){
 
   const noData=image.getGDALNoData?image.getGDALNoData():null;
 
-  if(!values||!values.length)throw Error("TIFF pixel data is empty.");
+  if(!values||!values.length)throw Error("Raster band is empty.");
 
-  status("Rendering and clipping raster to selected boundary...");
+  status("Applying selected-area mask and calculating statistics...");
 
   const result=await renderRaster(
-   image,meta,values,noData,selectedFeatures
+   image,meta,values,noData,selectedFeatures,loadId
   );
 
-  if(rasterLayer)map.removeLayer(rasterLayer);
+  if(loadId!==currentLoadId)return;
 
   const b=result.bounds;
 
@@ -799,20 +868,24 @@ async function loadRaster(){
   if($("showRaster").checked)rasterLayer.addTo(map);
 
   rasterStats=result.counts;
-  currentBounds=b;
 
   $("kpiYear").textContent=year;
   $("kpiPixels").textContent=fmt(result.validPixels);
 
-  updateCharts(result);
+  updateAnalytics(result);
 
   if(boundaryLayer&&boundaryLayer.getBounds().isValid()){
    map.fitBounds(boundaryLayer.getBounds().pad(.06));
   }
 
-  status("SUCCESS: Raster loaded and clipped to selected area.");
+  status("Raster rendered. Statistics use pixels inside the selected boundary.");
+
   log("Selected EA count: "+selectedFeatures.length);
-  log("Valid classified pixels: "+fmt(result.validPixels));
+  log("Valid selected-area pixels: "+fmt(result.validPixels));
+  log("NoData pixels: "+fmt(result.noDataPixels));
+  log("Invalid class values: "+fmt(result.invalidPixels));
+  log("Pixels outside selected mask: "+fmt(result.outsidePixels));
+  log("Banjul bare-land corrections: "+fmt(result.correctedPixels));
 
  }catch(e){
   console.error(e);
@@ -823,23 +896,25 @@ async function loadRaster(){
  }
 }
 
-/* =====================================================
-   LEGEND AND CHARTS
-===================================================== */
+/* =========================================================
+   ANALYTICS
+========================================================= */
 
 function makeLegend(){
- $("legend").innerHTML=Object.values(CLASSES).map(c=>
+ $("legend").innerHTML=Object.entries(CLASSES).map(([id,c])=>
   `<div class="legend-item">
-   <span class="swatch" style="background:${c.color}"></span>${c.name}
+   <span class="swatch" style="background:${c.color}"></span>
+   ${c.name}
   </div>`
  ).join("");
 }
 
-function updateCharts(result){
+function updateAnalytics(result){
 
- const labels=Object.values(CLASSES).map(c=>c.name);
- const colors=Object.values(CLASSES).map(c=>c.color);
- const values=Object.keys(CLASSES).map(k=>result.counts[k]||0);
+ const ids=Object.keys(CLASSES);
+ const labels=ids.map(id=>CLASSES[id].name);
+ const colors=ids.map(id=>CLASSES[id].color);
+ const values=ids.map(id=>result.counts[id]||0);
  const total=values.reduce((a,b)=>a+b,0);
 
  if(chart1)chart1.destroy();
@@ -849,12 +924,18 @@ function updateCharts(result){
   type:"doughnut",
   data:{
    labels,
-   datasets:[{data:values,backgroundColor:colors}]
+   datasets:[{
+    data:values,
+    backgroundColor:colors,
+    borderWidth:1
+   }]
   },
   options:{
    responsive:true,
    maintainAspectRatio:false,
-   plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}}
+   plugins:{
+    legend:{position:"bottom",labels:{boxWidth:10,font:{size:10}}}
+   }
   }
  });
 
@@ -862,7 +943,11 @@ function updateCharts(result){
   type:"bar",
   data:{
    labels,
-   datasets:[{label:"Pixel count",data:values,backgroundColor:colors}]
+   datasets:[{
+    label:"Selected-area pixels",
+    data:values,
+    backgroundColor:colors
+   }]
   },
   options:{
    responsive:true,
@@ -873,24 +958,60 @@ function updateCharts(result){
   }
  });
 
+ const waterPercent=total?result.counts[0]/total*100:0;
+ const barePercent=total?result.counts[4]/total*100:0;
+
+ let warnings=[];
+
+ if(waterPercent>35){
+  warnings.push("Water represents "+waterPercent.toFixed(1)+"% of valid pixels. Check whether the selected area genuinely contains this much water.");
+ }
+
+ if(barePercent>45&&isBanjulSelection()){
+  warnings.push("Bare land remains a major class in Banjul. Check the satellite imagery and classification reference.");
+ }
+
+ if(warnings.length){
+  $("waterWarning").style.display="block";
+  $("waterWarning").innerHTML="<b>Classification quality alert</b><br>"+warnings.join("<br>");
+ }else{
+  $("waterWarning").style.display="none";
+ }
+
  $("stats").innerHTML=`
- <b>Selected features:</b> ${fmt(selectedFeatures.length)}<br>
+ <b>Selected EAs:</b> ${fmt(selectedFeatures.length)}<br>
  <b>Mapping year:</b> ${$("year").value}<br>
- <b>Valid classified pixels:</b> ${fmt(total)}<hr>
- ${Object.entries(CLASSES).map(([id,c])=>{
+ <b>Valid pixels inside boundary:</b> ${fmt(total)}<br>
+ <b>NoData pixels:</b> ${fmt(result.noDataPixels)}<br>
+ <b>Invalid class values:</b> ${fmt(result.invalidPixels)}<br>
+ <b>Banjul corrections applied:</b> ${fmt(result.correctedPixels)}
+ <hr>
+ ${ids.map(id=>{
+  const c=CLASSES[id];
   const n=result.counts[id]||0;
   const pct=total?n/total*100:0;
   return `<b>${c.name}:</b> ${fmt(n)} pixels (${pct.toFixed(2)}%)<br>`;
  }).join("")}
- <hr><small>Pixel counts are based on the displayed raster grid, not hectares or km².</small>
+ <hr>
+ <small>All six classes are retained. Statistics are calculated from the selected-area mask. Pixel proportions are not area-adjusted hectares or km².</small>
  `;
+
+ makeLegend();
 }
 
-/* =====================================================
-   DISPLAY CONTROLS
-===================================================== */
+/* =========================================================
+   EVENTS
+========================================================= */
 
 $("loadRaster").addEventListener("click",loadRaster);
+
+$("year").addEventListener("change",()=>{
+ $("kpiYear").textContent=$("year").value;
+});
+
+$("banjulCorrection").addEventListener("change",()=>{
+ if(rasterLayer)status("Correction setting changed. Reload the raster to apply it.");
+});
 
 $("opacity").addEventListener("input",()=>{
  if(rasterLayer)rasterLayer.setOpacity(Number($("opacity").value));
@@ -914,9 +1035,9 @@ $("showBoundary").addEventListener("change",()=>{
  else map.removeLayer(boundaryLayer);
 });
 
-/* =====================================================
+/* =========================================================
    CSV EXPORT
-===================================================== */
+========================================================= */
 
 $("exportCSV").addEventListener("click",()=>{
  if(!rasterStats){
@@ -924,27 +1045,46 @@ $("exportCSV").addEventListener("click",()=>{
   return;
  }
 
- const total=Object.values(rasterStats).reduce((a,b)=>a+b,0);
- const rows=[["Class ID","Land use class","Pixel count","Percentage"]];
+ const ids=Object.keys(CLASSES);
+ const total=ids.reduce((sum,id)=>sum+(rasterStats[id]||0),0);
 
- Object.entries(CLASSES).forEach(([id,c])=>{
+ const rows=[
+  ["Year","LGA","District","Ward","Class ID","Class","Pixel count","Percentage"]
+ ];
+
+ ids.forEach(id=>{
   const n=rasterStats[id]||0;
-  rows.push([id,c.name,n,total?(n/total*100).toFixed(3):0]);
+
+  rows.push([
+   $("year").value,
+   $("lga").value||"All LGAs",
+   $("district").value||"All districts",
+   $("ward").value||"All wards",
+   id,
+   CLASSES[id].name,
+   n,
+   total?(n/total*100).toFixed(3):0
+  ]);
  });
 
- const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const csv=rows.map(r=>r.map(v=>
+  '"'+String(v).replace(/"/g,'""')+'"'
+ ).join(",")).join("\n");
+
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");
  const u=URL.createObjectURL(blob);
+
  a.href=u;
- a.download="Gambia_LULC_Statistics_"+$("year").value+".csv";
+ a.download="Gambia_LULC_"+$("year").value+"_Selected_Area.csv";
  a.click();
+
  URL.revokeObjectURL(u);
 });
 
-/* =====================================================
-   INITIALIZATION
-===================================================== */
+/* =========================================================
+   START APPLICATION
+========================================================= */
 
 makeLegend();
 loadBoundaries();
